@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Urban AI Harms Taxonomy — Spencer Ames</title>
+<meta name="description" content="A taxonomy of fifteen harms from AI-enabled urban and civic technology. Spencer Ames, Columbia University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7EAE6; --card:#F5F7F3; --ink:#19211E; --soft:#5C6560;
+  --rule:#C0C7BD; --hair:#D6DBD3;
+  --c-autonomy:#6A4BAD; --c-physical:#C4392B; --c-psychological:#B23179;
+  --c-financial-business:#8A6B0D; --c-human-rights-civil-liberties:#1F62B0;
+  --c-societal-cultural:#0C6B62; --c-political-economic:#9E5410; --c-environmental:#3E6E21;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gut:clamp(1.25rem,4vw,3rem);
+  --s1:.375rem; --s2:.75rem; --s3:1.125rem; --s4:1.75rem;
+  --s5:clamp(2.25rem,4.5vw,3.25rem); --s6:clamp(3.25rem,7vw,5.5rem); --s7:clamp(4.5rem,10vw,8rem);
+  --s8:clamp(5.5rem,13vw,10.5rem);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+html{font-size:calc(100% * var(--z,1))}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.1875rem;line-height:1.62;font-optical-sizing:auto}
+.wrap{max-width:72rem;margin:0 auto;padding:0 var(--gut)}
+.wide{max-width:88rem;margin:0 auto;padding:0 var(--gut)}
+a{color:inherit;text-decoration-color:var(--rule);text-underline-offset:.18em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;left:-9999px}
+.skip{position:absolute;left:-9999px;top:0;z-index:60}
+.skip:focus{left:0;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.75rem;padding:.6rem 1rem}
+
+/* masthead */
+.masthead{padding-top:var(--s7);padding-bottom:var(--s6)}
+.author{font-family:var(--body);font-size:1.1875rem;color:var(--soft);margin:0 0 var(--s5)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 var(--s5);max-width:18ch}
+.intro{max-width:38rem}
+.intro p{margin:0 0 var(--s3)}
+.pull{font-family:var(--display);font-weight:600;font-size:clamp(1.35rem,3.2vw,2rem);line-height:1.22;letter-spacing:-.018em;margin:var(--s5) 0;padding-left:var(--s3);border-left:3px solid var(--ink);max-width:30ch;text-wrap:balance}
+.goals{margin:0;padding-left:1.1rem}
+.goals li{margin-bottom:var(--s2)}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:30;background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--s2) 0}
+.bar-in{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.fset{display:flex;flex-wrap:wrap;max-width:100%;gap:2px;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:2px}
+.fset button{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;background:none;border:0;border-radius:1px;padding:.4rem .6rem;cursor:pointer;color:var(--soft);white-space:nowrap;transition:background .15s var(--ease),color .15s var(--ease)}
+.fset button:hover{color:var(--ink)}
+.fset button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.srch{position:relative;display:flex;align-items:center;flex:0 1 13rem;margin-left:auto}
+.srch input{width:100%;font-family:var(--mono);font-size:.75rem;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.45rem .6rem .45rem 1.75rem}
+.srch input:focus{outline:none;border-color:var(--ink)}
+.srch svg{position:absolute;left:.55rem;color:var(--soft);pointer-events:none}
+.tally{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+
+/* tree */
+.treesec{position:relative}
+.treebody{padding:var(--s6) 0 var(--s5)}
+.pstem{height:var(--s4);position:relative}
+.pstem[hidden]{display:none}
+.pstem::before{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:repeating-linear-gradient(to bottom,var(--rule) 0 4px,transparent 4px 8px)}
+.root{display:flex;justify-content:center;margin:0}
+.root span{font-family:var(--mono);font-size:.6875rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule);border-radius:2px;padding:.5rem .9rem;background:var(--card)}
+.stem{height:var(--s4)}
+@media(min-width:68rem){
+  .stem{position:relative}
+  .stem::before{content:"";position:absolute;left:50%;top:0;width:1px;height:52%;background:var(--rule)}
+  .stem::after{content:"";position:absolute;left:6.25%;right:6.25%;top:52%;height:1px;background:var(--rule)}
+}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s3)}
+@media(min-width:40rem){.cols{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:68rem){.cols{grid-template-columns:repeat(8,1fr);gap:var(--s3) .625rem}}
+.col{display:flex;flex-direction:column;gap:.375rem;position:relative}
+@media(min-width:68rem){
+  .col{padding-top:var(--s3)}
+  .col::before{content:"";position:absolute;top:0;left:50%;width:1px;height:var(--s3);background:var(--rule)}
+}
+.cat{font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:#fff;background:var(--accent);border-radius:2px;padding:.5rem .55rem;line-height:1.35}
+.leaf{font-family:var(--body);font-size:1.03rem;line-height:1.3;text-align:left;cursor:pointer;padding:.55rem .6rem;border-radius:2px;color:var(--ink);border:1px solid transparent;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--card));transition:background .16s var(--ease),transform .16s var(--ease),opacity .16s var(--ease)}
+.leaf:hover{background:color-mix(in srgb,var(--accent) 20%,var(--card));transform:translateX(2px)}
+.leaf[aria-current="true"]{background:var(--accent);color:#fff;border-left-color:var(--ink)}
+.dim{opacity:.16;pointer-events:none}
+.dim-cat{opacity:.3}
+
+/* panel */
+.panel{margin:0 0 var(--s6);background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--accent);border-radius:2px;padding:var(--s5);scroll-margin-top:4.5rem}
+.panel[hidden]{display:none}
+.panel-in{animation:fade .28s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.p-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3)}
+.p-cat{font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 var(--s1)}
+.p-name{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.02em;margin:0;max-width:20ch}
+.x{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--hair);border-radius:2px;padding:.4rem .6rem;cursor:pointer;color:var(--soft);flex:none}
+.x:hover{border-color:var(--rule);color:var(--ink)}
+.x:disabled{opacity:.45;cursor:default}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 0}
+.tag{font-family:var(--mono);font-size:.6875rem;letter-spacing:.05em;border-radius:2px;padding:.28rem .5rem;border:1px solid var(--rule);color:var(--soft)}
+.tag.now{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tag.soon{border-color:var(--ink);color:var(--ink)}
+.tag.later{border-style:dashed}
+.p-body{margin-top:var(--s5);display:grid;gap:var(--s5)}
+@media(min-width:62rem){.p-body{grid-template-columns:1.15fr .85fr;gap:var(--s5) var(--s6)}}
+.sec-h{font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin:0 0 var(--s2);padding-bottom:var(--s1);border-bottom:1px solid var(--hair)}
+.sec{margin:0 0 var(--s5)}
+.sec:last-child{margin-bottom:0}
+.sec p{margin:0 0 var(--s2);font-size:1.03rem}
+.sec p:last-child{margin-bottom:0}
+.lst{margin:0;padding:0;list-style:none;font-size:1.03rem}
+.lst li{margin:0 0 var(--s2);padding-left:.95rem;position:relative;line-height:1.5}
+.lst li::before{content:"";position:absolute;left:0;top:.62em;width:.4rem;height:1px;background:var(--rule)}
+.pairs{margin:0;font-size:1.03rem}
+.pairs dt{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:var(--s2)}
+.pairs dt:first-child{margin-top:0}
+.pairs dd{margin:.15rem 0 0;line-height:1.5}
+.jump{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:.3rem}
+.jump button{font-family:var(--mono);font-size:.6875rem;background:color-mix(in srgb,var(--jc) 12%,var(--card));color:var(--ink);border:1px solid transparent;border-left:3px solid var(--jc);border-radius:2px;padding:.34rem .55rem;cursor:pointer;text-align:left;transition:background .15s var(--ease)}
+.jump button:hover{background:color-mix(in srgb,var(--jc) 24%,var(--card))}
+.refl{margin:0;font-size:.875rem;line-height:1.55;color:var(--soft)}
+.refl li{margin-bottom:var(--s2);list-style:none}
+.empt{margin:var(--s5) 0 0;border:1px dashed var(--rule);border-radius:2px;padding:var(--s5);text-align:center;color:var(--soft);font-family:var(--mono);font-size:.8125rem}
+
+/* conclusion + figure */
+.concl{padding-top:var(--s7);padding-bottom:var(--s6);border-top:1px solid var(--rule);margin-top:var(--s7)}
+.concl h2,.meth h2,.ack h2,.cite h2,.refs h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 var(--s5)}
+.txt{max-width:38rem}
+.txt p{margin:0 0 var(--s3)}
+.coda{margin:var(--s7) 0 0}
+.band{display:flex;width:100%;height:.5rem;border-radius:1px;overflow:hidden;margin-top:var(--s7)}
+.band i{height:100%}
+.coda-q{margin:0;position:relative}
+.coda-q p{font-family:var(--display);font-weight:600;font-size:clamp(1.75rem,4.4vw,3rem);line-height:1.1;letter-spacing:-.028em;margin:0;max-width:20ch;text-wrap:balance;text-indent:-.42em}
+.coda-q cite{display:block;font-family:var(--mono);font-size:.6875rem;font-style:normal;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin-top:var(--s4)}
+.coda-a{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.3;letter-spacing:-.015em;max-width:26ch;margin:var(--s7) 0 0}
+.coda-b{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.25;letter-spacing:-.018em;max-width:28ch;margin:var(--s4) 0 0}
+.rate{padding-top:var(--s7);padding-bottom:var(--s6);border-top:1px solid var(--rule)}
+.rate h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 var(--s4)}
+.rhead,.rrow{display:grid;grid-template-columns:1fr;gap:var(--s1) var(--s2);align-items:center}
+.rhead{display:none;font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-bottom:var(--s1);border-bottom:1px solid var(--rule)}
+.rrow{padding:var(--s2) 0;border-bottom:1px solid var(--hair)}
+.rname{font-size:1.03rem;line-height:1.3;padding-left:var(--s2);border-left:3px solid var(--accent)}
+.rsel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+.rsel label{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.rsel select{font-family:var(--mono);font-size:.75rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.4rem .35rem;width:100%;min-width:0}
+.rsel select:focus{outline:none;border-color:var(--ink)}
+.rsel select.set{border-color:var(--ink)}
+.rnote{grid-column:1/-1;font-family:var(--mono);font-size:.6875rem;letter-spacing:.03em;color:var(--soft);line-height:1.6}
+.rnote b{font-weight:500;color:var(--ink)}
+.racts{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s4)}
+.racts a.x{text-decoration:none}
+@media(min-width:48rem){
+  .rhead{display:grid}
+  .rhead,.rrow{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr)}
+  .rsel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rhead .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+}
+.figwrap{margin:var(--s6) 0 0}
+.figwrap figcaption{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--soft);margin-bottom:var(--s3);max-width:52ch;line-height:1.7}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#chord{width:100%;min-width:30rem;height:auto;max-width:52rem;margin:0 auto;display:block}
+#chord .arc{fill:none;stroke:var(--soft);stroke-opacity:.28;stroke-width:1.1;transition:stroke-opacity .2s var(--ease),stroke-width .2s var(--ease)}
+#chord.act .arc{stroke-opacity:.07}
+#chord .arc.hi{stroke-opacity:.95;stroke-width:2}
+#chord .nd{cursor:pointer}
+#chord .nd circle{transition:r .2s var(--ease)}
+#chord .nd:hover circle{r:9}
+#chord .lbl{font-family:var(--mono);font-size:16px;fill:var(--soft);transition:fill .2s var(--ease)}
+#chord .nd:hover .lbl,#chord .nd.hi .lbl{fill:var(--ink);font-weight:500}
+
+/* ack + refs */
+.meth{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--rule)}
+.ack{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
+.cite{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
+.cite h2{margin:0 0 var(--s5)}
+".citeblock{font-family:var(--mono);font-size:.75rem;line-height:1.8;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:var(--s3);color:var(--soft);max-width:44ch}
+.contact{font-family:var(--mono);font-size:.75rem;line-height:1.8;color:var(--soft);max-width:44ch;margin:var(--s3) 0 0}
+.ack ul{margin:0;padding:0;list-style:none;max-width:38rem;font-size:1.03rem}
+.ack li{margin-bottom:var(--s2)}
+.refs{padding-top:var(--s6);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
+.refs ol{margin:0;padding:0;list-style:none;columns:1;font-size:.875rem;line-height:1.6;color:var(--soft)}
+@media(min-width:56rem){.refs ol{columns:2;column-gap:var(--s6)}}
+.refs li{margin-bottom:var(--s3);break-inside:avoid}
+.refs .k{font-family:var(--mono);font-size:.6875rem;color:var(--ink);display:block}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding-top:var(--s6);padding-bottom:var(--s5);border-top:1px solid var(--hair);font-family:var(--mono);font-size:.8125rem}
+.share-l{letter-spacing:.13em;text-transform:uppercase;font-size:.6875rem;color:var(--soft);margin-right:var(--s2)}
+.share a,.share button{font-family:var(--mono);font-size:.8125rem;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.42rem .7rem;cursor:pointer;text-decoration:none}
+.share a:hover,.share button:hover{border-color:var(--rule)}
+footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var(--s6);font-family:var(--mono);font-size:.6875rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4)}
+.zoom{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;gap:2px;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:2px;box-shadow:0 1px 8px rgba(25,33,30,.10)}
+.zoom button{font-family:var(--mono);font-size:.8125rem;line-height:1;background:none;border:0;border-radius:1px;width:2rem;height:2rem;cursor:pointer;color:var(--soft)}
+.zoom button:hover:not([disabled]){background:var(--paper);color:var(--ink)}
+.zoom button[disabled]{opacity:.28;cursor:default}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tree">Skip to the taxonomy</a>
+<div class="zoom" role="group" aria-label="Text size"><button id="zout" title="Smaller text">A&minus;</button><button id="zin" title="Larger text">A+</button></div>
+
+<header class="masthead wrap">
+  <p class="author">Spencer Ames &middot; Columbia University</p>
+  <h1>An Urban AI Harms Taxonomy</h1>
+  <div class="intro">
+    <p>Technology of different kinds has always been a part of cities. From streets to steel to surveillance. A broad definition would consider anything practically grounded in the built environment to be urban technology (Cui et al. 2022). These technologies have been shaping our urban environments for centuries, sometimes millennia.</p>
+    <p>The information revolution of the late-20th century added something qualitatively different. It gave us the ability to capture, store, and recombine data about urban life itself. By the 2010s those tools had converged into the “smart-city” paradigm: sensor-dense, feedback-driven, optimistic about optimization (Graham &amp; Marvin 2001).</p>
+    <p>Today’s wave of frontier AI pushes that logic further. Foundation models are not currently being purpose-built for urban solutions, but they stand to have transformational impact on how cities operate nonetheless (FTSG 2025, APA 2025).</p>
+  </div>
+  <p class="pull">Cities are the social production of physical space, and AI is the artificial production of digital space – soon, the two will co-produce each other in a way that we are wholly unprepared for.</p>
+  <div class="intro">
+    <p>Before long, their predictive, generative, and autonomous capabilities will likely rewire everything from traffic control and land-use planning to welfare delivery. That prospect is exhilarating – and risky. Every technological leap has two stories: expanded possibility and redistributed cost.</p>
+    <p>In practice, new systems tend to mirror existing power structures, amplify inequalities, and conjure unexpected failure modes. AI-enabled urban technologies are no exception; their scale and opacity magnify both the upside and the risk (Nelson & Beroche 2023).</p>
+    <p>This project starts with a simple premise: in order to govern these risks effectively, we have to name them. We can look to the field of AI safety, where tools like harm taxonomies are becoming increasingly prevalent, and drill down where the urban context makes a difference. Whether that is an algorithm setting rental prices block-by-block or a computer-vision network deciding who may cross a barrier. Understanding and explaining urban technologies’ potential harms is prerequisite to steering them toward the public good.</p>
+    <p>The purpose of this project is to plainly taxonomize past, current, and potential future harms of urban tech in a way that is understandable to policymakers, urban tech industry professionals, advocacy groups, and other stakeholders.</p>
+  </div>
+</header>
+
+<section class="treesec" id="tree">
+<div class="wide treebody">
+  <h2 class="root"><span>Urban AI Harms Taxonomy</span></h2>
+  <div class="stem" aria-hidden="true"></div>
+  <div class="cols" id="cols"></div>
+</div>
+<div class="bar">
+  <div class="wide bar-in">
+    <div class="fset" id="f-timing" role="group" aria-label="Filter by timeframe"></div>
+    <div class="fset" id="f-role" role="group" aria-label="Filter by causal role"></div>
+    <div class="srch">
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.4 10.4 14 14"/></svg>
+      <label class="sr" for="q">Search</label>
+      <input id="q" type="search" placeholder="Search" autocomplete="off">
+    </div>
+    <span class="tally" id="tally">15 of 15</span>
+  </div>
+</div>
+
+<div class="wide">
+  <div class="empt" id="empt" hidden>No harms match those filters</div>
+  <div class="pstem" id="pstem" aria-hidden="true" hidden></div>
+  <div class="panel" id="panel" hidden></div>
+</div>
+</section>
+
+<section class="concl wrap">
+  <h2>Conclusion</h2>
+  <div class="txt">
+    <p>This taxonomy already does three useful things. First, it gives planners, technologists, and advocates a common vocabulary for talking about urban AI harms. Second, by compressing each harm into a single entry it makes for more efficient risk triage. Third, the provisional likelihood and timeframe readings steer attention toward the harms that demand immediate governance effort (e.g. Monopolization) while flagging those that will bite later (e.g. Value Lock-In).</p>
+    <p>The framework is not without limits. The likelihood and timeframe readings rely on the author’s own judgement and will shift as deployment, regulatory, and social attitude landscapes change. Several categories overlap, such as Autonomy / Agency Loss and Erosion of Civil / Political Freedoms. Harm categories also mix up-stream mechanisms (e.g. Discrimination) with down-stream outcomes (e.g. Public Service &amp; Benefit Deterioration), so users must be aware of each causal chain. Real-world harms rarely respect neat boundaries, but future versions of this taxonomy will attempt to minimize such confusions. The figure below maps those chains across the full set.</p>
+
+  </div>
+
+  <figure class="figwrap">
+    <figcaption>Sixteen causal relationships across the fifteen harms, drawn from the definitions and urban tech descriptions in the entries above.</figcaption>
+    <div class="figscroll"><svg id="chord" viewBox="0 0 820 820" role="img" aria-label="Circular diagram of causal relationships between the fifteen harms"></svg></div>
+  </figure>
+
+<div class="txt" style="margin-top:var(--s6)"><p>I can also imagine a few research threads that this taxonomy would be helpful for: (1) mapping every harm to the tool classes most likely to cause it (camera analytics, predictive-pricing engines, LLM civic chatbots) so regulators can work in product verticals, not abstractions. (2) Run a gap-analysis that directly compares this taxonomy to existing city AI rulesets; my initial research shows some harms (e.g. Anxiety / Isolation / Dignity Loss) are almost always missing (Beroche et al. 2023, Ajuntament Barcelona 2021). (3) Track a handful of live pilots over five years to see whether these predictions hold up in practice.</p></div>
+  <div class="coda">
+    <blockquote class="coda-q">
+      <p>“Technology is the answer – but first we must agree on the question”</p>
+      <cite>Cedric Price, 1966</cite>
+    </blockquote>
+    <p class="coda-a">This taxonomy is not the answer; it is a sharper set of questions.</p>
+    <p class="coda-b">Each row is an invitation to test, contest, and iterate before urban AI systems hard-code the answers for us.</p>
+    <div class="band" id="band" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="rate wrap" id="rate">
+  <h2>Rate the harms</h2>
+  <div class="rhead" aria-hidden="true"><span>Harm</span><span class="hs"><span>Likelihood</span><span>Timeframe</span><span>Impact</span></span></div>
+  <div id="rrows"></div>
+  <div class="racts">
+    <span class="tally" id="rcount"></span>
+    <button class="x" id="rmine" aria-pressed="false">Show my readings</button>
+    <button class="x" id="rcopy">Copy link to your ratings</button>
+    <a class="x" id="rmail" href="#">Email your ratings</a>
+    <a class="x" id="rprop" href="#">Propose a harm</a>
+  </div>
+</section>
+
+<section class="meth wrap">
+  <h2>Method</h2>
+  <div class="txt">
+    <p>This was inspired by an AI/algorithm/automation harms taxonomy I’ve been contributing to through the <a href="https://www.aiaaic.org/projects/ai-algorithmic-risks-harms-taxonomy">AIAAIC</a> (2025). My methodology has been to go through the AIAAIC taxonomy category-by-category and identify whether urban tech has had, or conceivably could have, relevant harms. For the sake of this capstone, I ultimately had to cut the taxonomy down to the 15 biggest harms.</p>
+    <p>My goals with this harm taxonomy are in alignment with those stated by the <a href="https://www.aiaaic.org/projects/ai-algorithmic-risks-harms-taxonomy">AIAAIC</a> (2025):</p>
+    <ul class="goals">
+      <li>Better understand the negative impacts (as opposed to "risks") of AI, algorithmic and automation systems [in the built environment]</li>
+      <li>More effectively take action against the misuse of these systems</li>
+      <li>Apply pressure on the organisations and individuals developing and deploying these systems to be more transparent, open and accountable</li>
+    </ul>
+  </div>
+</section>
+
+<section class="ack wrap">
+  <h2>Acknowledgements</h2>
+  <ul>
+    <li>Minahil Malik, Cohort #26, and BlueDot Impact</li>
+    <li>Professor John Elrick, Vassar College</li>
+    <li>Professor Thomas Sanchez, Texas A&amp;M University</li>
+    <li>Professor David Smiley, Columbia University</li>
+    <li>Charlie Pownall, Djalel Benbouzid, and the rest of the AIAAIC Harms Taxonomy group</li>
+    <li>Violet Moore, Finn Mulligan, and other friends + family</li>
+  </ul>
+</section>
+
+<section class="cite wrap">
+  <h2>How to cite</h2>
+  <div class="citeblock">Ames, S. (2025). <i>An Urban AI Harms Taxonomy</i>, version 1.0. Columbia University. ORCID 0009-0000-2259-9569.</div>
+  <p class="contact">Spencer Ames &middot; Columbia University<br>
+    <a href="mailto:ames.spencer@columbia.edu">ames.spencer@columbia.edu</a><br>
+    <a href="https://orcid.org/0009-0000-2259-9569">ORCID 0009-0000-2259-9569</a></p>
+</section>
+
+<section class="refs wrap">
+  <h2>Works cited</h2>
+  <ol id="reflist"></ol>
+</section>
+
+<section class="share wrap">
+  <span class="share-l">Share</span>
+  <a id="sh-li" href="#">LinkedIn</a><a id="sh-bs" href="#">Bluesky</a><a id="sh-x" href="#">X</a>
+  <button id="sh-cp">Copy link</button>
+</section>
+
+<footer class="wrap"><span>Spencer Ames</span><span>Version 1.0</span></footer>
+
+<script>
+const DATA = __TAXONOMY_DATA__;
+const R = DATA.harms, C = Object.fromEntries(DATA.categories.map(c=>[c.id,c]));
+const BY = Object.fromEntries(R.map(h=>[h.id,h]));
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setHash(id){ try{ history.replaceState(null,'',id?('#'+id):location.pathname); }catch(e){} }
+
+/* in-text citation hyperlinks */
+const REFMAP=Object.fromEntries(DATA.references.map(([k,t,u])=>[k,u]));
+const CITE=[
+ [/Cui et al\. 2022/,'Cui et al. 2022'],[/Nelson & Beroche 2023/,'Nelson & Beroche 2023'],
+ [/Graham & Marvin 2001/,'Graham & Marvin 2001'],[/FTSG 2025/,'FTSG 2025'],[/APA 2025/,'APA 2025'],
+ [/Lefebvre 1968/,'Lefebvre 1968'],[/Kriv[y\u00fd] 2016/,'Krivy 2016'],
+ [/Yigitcanlar et al\. 2019/,'Yigitcanlar et al. 2019'],
+ [/Beroche et al\. 2023/,'Beroche et al. 2023'],
+ [/Leszczynski 2019/,'Leszczynski 2019'],[/Ouwerkerk 2018/,'Ouwerkerk 2018'],
+ [/Ajuntament Barcelona 2021/,'Ajuntament Barcelona 2021'],
+ [/Caragliu & Del Bo 2023/,'Caragliu & Del Bo 2023'],
+ [/Galceran-Vercher & Rodr[i\u00ed]guez-Perez 2024/,'Galceran-Vercher & Rodriguez-Perez 2024'],
+ [/Garbe & Maerz 2026/,'Garbe & Maerz 2026'],[/Ng & Lin 2024/,'Ng & Lin 2024'],
+ [/Zwick & Spicer 2019/,'Zwick & Spicer 2019'],[/Trapenberg Frick et al\. 2021/,'Trapenberg Frick et al. 2021'],
+ [/Dan Hill 2013/,'Dan Hill 2013'],[/Wang 2021/,'Wang 2021'],[/MacAskill 2022/,'MacAskill 2022'],
+ [/AIAAIC 2022/,'AIAAIC 2022'],[/AIAAIC 2023/,'AIAAIC 2023'],[/AIAAIC 2024/,'AIAAIC 2024'],[/AIAAIC 2025/,'AIAAIC 2025'],
+];
+const CITE_RE=new RegExp(CITE.map(c=>c[0].source).join('|'),'g');
+function linkText(t){
+  let out='',last=0,m; CITE_RE.lastIndex=0;
+  while((m=CITE_RE.exec(t))!==null){
+    out+=esc(t.slice(last,m.index));
+    const hit=CITE.find(c=>new RegExp('^(?:'+c[0].source+')$').test(m[0]));
+    const u=hit&&REFMAP[hit[1]];
+    out+= u?`<a href="${u}">${esc(m[0])}</a>`:esc(m[0]);
+    last=m.index+m[0].length;
+  }
+  return last?out+esc(t.slice(last)):null;
+}
+function linkCites(root){
+  if(!root) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    (n.parentElement&&n.parentElement.closest('a'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{const h=linkText(n.nodeValue); if(!h) return;
+    const sp=document.createElement('span'); sp.innerHTML=h; n.replaceWith(...sp.childNodes);});
+}
+
+const TIMING={present:'Already present','within-10':'Within 10 years','beyond-10':'Beyond 10 years'};
+const TCLASS={present:'now','within-10':'soon','beyond-10':'later'};
+const ROLE={mechanism:'Mechanism',outcome:'Outcome',both:'Both'};
+const SHORT={'autonomy-agency-loss':'Autonomy loss','bodily-injury':'Bodily injury','anxiety-isolation-dignity-loss':'Anxiety & dignity','monopolization':'Monopolization','public-service-benefit-deterioration':'Public service','physical-digital-inaccessibility':'Inaccessibility','discrimination':'Discrimination','erosion-civil-political-freedoms':'Civil freedoms','privacy-loss':'Privacy loss','cultural-dispossession-homogenization':'Cultural loss','job-loss':'Job loss','critical-infrastructure-damage':'Infrastructure','institutional-trust-loss':'Trust loss','value-lock-in':'Value lock-in','environmental-damage-resource-depletion':'Environmental'};
+
+const HAY={};
+R.forEach(h=>{HAY[h.id]=[h.label,h.definition,C[h.category].label,...h.originalExample,...h.urbanTechVersion,...h.examples.flatMap(e=>[e.text,e.source]),h.futureContext.likelihood,h.futureContext.timeframe,h.futureContext.magnitude||'',h.futureContext.notes||'',...h.citations].join(' ').toLowerCase()});
+
+const st={q:'',timing:'',role:'',open:null};
+const ok = h => (!st.timing||h.timing===st.timing) && (!st.role||h.causalRole===st.role)
+  && (!st.q||st.q.toLowerCase().split(/\s+/).filter(Boolean).every(t=>HAY[h.id].includes(t)));
+
+/* ---- filter chips ---- */
+function chips(el,key,map,order){
+  const box=document.getElementById(el);
+  box.innerHTML=`<button data-v="" aria-pressed="true">All</button>`+order.filter(v=>R.some(h=>h[key]===v))
+    .map(v=>`<button data-v="${v}" aria-pressed="false">${map[v]}</button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('button'); if(!b)return;
+    st[{causalRole:'role',timing:'timing'}[key]]=b.dataset.v;
+    [...box.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+    draw();};
+}
+chips('f-timing','timing',TIMING,['present','within-10','beyond-10']);
+chips('f-role','causalRole',ROLE,['mechanism','outcome','both']);
+
+/* ---- tree ---- */
+document.getElementById('cols').innerHTML = DATA.categories.map(c=>`
+<div class="col" data-cat="${c.id}" style="--accent:var(--c-${c.id})">
+  <div class="cat" title="${esc(c.definition)}">${esc(c.label)}</div>
+  ${R.filter(h=>h.category===c.id).map(h=>`<button class="leaf" data-id="${h.id}">${esc(h.label)}</button>`).join('')}
+</div>`).join('');
+
+document.getElementById('cols').onclick=e=>{
+  const l=e.target.closest('.leaf'); if(l) show(l.dataset.id,true);
+};
+
+/* ---- panel ---- */
+function jumps(list,cls){
+  return list.map(([id])=>`<button data-id="${id}" style="--jc:var(--c-${BY[id].category})">${esc(BY[id].label)}</button>`).join('');
+}
+function show(id,scroll,quiet){
+  const h=BY[id], c=C[h.category], fc=h.futureContext, p=document.getElementById('panel');
+  st.open=id;
+  const rel=[['Feeds into',h.related.feeds],['Fed by',h.related.fedBy],['Overlaps with',h.related.overlaps]].filter(r=>r[1].length);
+  p.style.setProperty('--accent',`var(--c-${h.category})`);
+  p.hidden=false; document.getElementById('pstem').hidden=false;
+  p.innerHTML=`<div class="panel-in">
+    <div class="p-top"><div>
+      <p class="p-cat">${esc(c.label)}</p><h2 class="p-name">${esc(h.label)}</h2>
+    </div><button class="x" id="close">Close</button></div>
+    <div class="tags">
+      <span class="tag">${esc(fc.likelihood)}</span>
+      <span class="tag ${TCLASS[h.timing]}">${TIMING[h.timing]}</span>
+      <span class="tag">${ROLE[h.causalRole]}</span>
+    </div>
+    <div class="p-body">
+      <div>
+        <div class="sec"><h3 class="sec-h">Definition</h3><p>${esc(h.definition)}</p></div>
+        <div class="sec"><h3 class="sec-h">Urban tech version</h3>${h.urbanTechVersion.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+        <div class="sec"><h3 class="sec-h">Examples</h3><ul class="lst">${h.examples.map(e=>`<li>${e.url?`<a href="${e.url}">${esc(e.text)}</a>`:esc(e.text)} <span style="font-family:var(--mono);font-size:.6875rem;color:var(--soft)">${esc(e.source)}</span></li>`).join('')}</ul></div>
+      </div>
+      <div>
+        ${rel.length?`<div class="sec"><h3 class="sec-h">Connected harms</h3><dl class="pairs">${rel.map(([k,v])=>`<dt>${k}</dt><dd class="jump">${jumps(v)}</dd>`).join('')}</dl></div>`:''}
+        <div class="sec"><h3 class="sec-h">Likelihood and timeframe</h3><dl class="pairs">
+          <dt>Likelihood</dt><dd>${esc(fc.likelihood)}</dd>
+          <dt>Timeframe</dt><dd>${esc(fc.timeframe)}</dd>
+          ${fc.magnitude?`<dt>Magnitude</dt><dd>${esc(fc.magnitude)}</dd>`:''}
+          ${fc.notes?`<dt>Note</dt><dd>${esc(fc.notes)}</dd>`:''}</dl></div>
+        <div class="sec"><h3 class="sec-h">Category definition</h3><p style="color:var(--soft)">${esc(c.definition)}</p></div>
+        <div class="sec"><h3 class="sec-h">Original AIAAIC example</h3><ul class="lst">${h.originalExampleLinked.map(([t,u])=>`<li>${u?`<a href="${u}">${esc(t)}</a>`:esc(t)}</li>`).join('')}</ul></div>
+        <div class="sec"><h3 class="sec-h">Sources</h3><ul class="lst refl">${h.refs.map(([k,txt,u])=>`<li>${u?`<a href="${u}">${esc(txt||k)}</a>`:esc(txt||k)}</li>`).join('')}</ul></div>
+      </div>
+    </div></div>`;
+  linkCites(p);
+  p.querySelector('#close').onclick=()=>{p.hidden=true;document.getElementById('pstem').hidden=true;st.open=null;mark();setHash(null)};
+  p.querySelectorAll('.jump button').forEach(b=>b.onclick=()=>show(b.dataset.id,false));
+  mark();
+  if(!quiet) setHash(id);
+  if(scroll) p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function mark(){document.querySelectorAll('.leaf').forEach(l=>l.setAttribute('aria-current',String(l.dataset.id===st.open)))}
+
+/* ---- draw ---- */
+function draw(){
+  let n=0;
+  DATA.categories.forEach(c=>{
+    const col=document.querySelector(`.col[data-cat="${c.id}"]`); let any=false;
+    R.filter(h=>h.category===c.id).forEach(h=>{
+      const m=ok(h); if(m){n++;any=true}
+      col.querySelector(`.leaf[data-id="${h.id}"]`).classList.toggle('dim',!m);
+    });
+    col.querySelector('.cat').classList.toggle('dim-cat',!any);
+  });
+  document.getElementById('tally').textContent=`${n} of ${R.length}`;
+  document.getElementById('empt').hidden=n>0;
+}
+let t;document.getElementById('q').oninput=e=>{clearTimeout(t);t=setTimeout(()=>{st.q=e.target.value.trim();draw()},130)};
+draw();
+
+/* ---- works cited ---- */
+document.getElementById('reflist').innerHTML=DATA.references.map(([k,txt,u])=>
+  `<li><span class="k">${esc(k)}</span>${u?`<a href="${u}">${esc(txt)}</a>`:esc(txt)}</li>`).join('');
+
+/* ---- chord ---- */
+(function(){
+  const svg=document.getElementById('chord'),cx=410,cy=410,rad=250;
+  const pos={}; R.forEach((h,i)=>{const a=(-90+i*360/R.length)*Math.PI/180;
+    pos[h.id]={a,x:cx+rad*Math.cos(a),y:cy+rad*Math.sin(a)}});
+  const edges=DATA.implicitRelationships.edges.filter(e=>e.from!==e.to);
+  let arcs='',nodes='';
+  edges.forEach((e,i)=>{const A=pos[e.from],B=pos[e.to];
+    arcs+=`<path class="arc" data-a="${e.from}" data-b="${e.to}" d="M${A.x.toFixed(1)},${A.y.toFixed(1)} Q${cx},${cy} ${B.x.toFixed(1)},${B.y.toFixed(1)}"/>`});
+  R.forEach(h=>{const p=pos[h.id],deg=p.a*180/Math.PI,right=Math.cos(p.a)>-0.01;
+    const lx=cx+(rad+18)*Math.cos(p.a),ly=cy+(rad+18)*Math.sin(p.a);
+    nodes+=`<g class="nd" data-id="${h.id}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="6.5" fill="var(--c-${h.category})"/>`
+      +`<text class="lbl" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${right?'start':'end'}" dominant-baseline="middle" transform="rotate(${right?deg:deg+180},${lx.toFixed(1)},${ly.toFixed(1)})">${esc(SHORT[h.id])}</text></g>`});
+  svg.innerHTML=`<g>${arcs}</g><g>${nodes}</g>`;
+  svg.querySelectorAll('.nd').forEach(g=>{
+    const id=g.dataset.id;
+    const on=()=>{svg.classList.add('act');
+      svg.querySelectorAll('.arc').forEach(a=>a.classList.toggle('hi',a.dataset.a===id||a.dataset.b===id));
+      svg.querySelectorAll('.nd').forEach(o=>o.classList.toggle('hi',o===g||
+        [...svg.querySelectorAll('.arc')].some(a=>(a.dataset.a===id&&a.dataset.b===o.dataset.id)||(a.dataset.b===id&&a.dataset.a===o.dataset.id))));};
+    const off=()=>{svg.classList.remove('act');svg.querySelectorAll('.hi').forEach(x=>x.classList.remove('hi'))};
+    g.addEventListener('mouseenter',on);g.addEventListener('mouseleave',off);
+    g.addEventListener('click',()=>show(id,true));
+  });
+})();
+
+document.getElementById('band').innerHTML=DATA.categories.map(c=>
+  `<i style="width:${(c.harmCount/DATA.meta.harmCount*100).toFixed(3)}%;background:var(--c-${c.id})" title="${esc(c.label)}"></i>`).join('');
+document.querySelectorAll('.intro, .txt').forEach(linkCites);
+
+/* text size */
+(function(){
+  const steps=[.9,1,1.1,1.2,1.32]; let i=1;
+  const inb=document.getElementById('zin'),outb=document.getElementById('zout');
+  const set=()=>{document.documentElement.style.setProperty('--z',steps[i]);
+    inb.disabled=i>=steps.length-1; outb.disabled=i<=0;};
+  inb.onclick=()=>{if(i<steps.length-1){i++;set()}};
+  outb.onclick=()=>{if(i>0){i--;set()}};
+  set();
+})();
+
+
+/* ---- reader ratings: blind, shareable via ?r=, no server ---- */
+(function(){
+  const SC={
+    l:[['','—'],['low','Low'],['medium','Medium'],['high','High'],['certain','Certain']],
+    t:[['','—'],['present',TIMING.present],['within-10',TIMING['within-10']],['beyond-10',TIMING['beyond-10']]],
+    i:[['','—'],['low','Low'],['medium','Medium'],['high','High']]};
+  const NAMES={l:'Likelihood',t:'Timeframe',i:'Impact'};
+  const ORDER=DATA.categories.flatMap(c=>R.filter(h=>h.category===c.id));
+  const KEY='uah-ratings-v1';
+  const blank=()=>Object.fromEntries(ORDER.map(h=>[h.id,{l:0,t:0,i:0}]));
+  const enc=r=>'1'+ORDER.map(h=>''+r[h.id].l+r[h.id].t+r[h.id].i).join('');
+  const dec=s=>{ if(!s||s[0]!=='1'||s.length!==1+ORDER.length*3||/[^0-9]/.test(s)) return null;
+    const r=blank(); ORDER.forEach((h,k)=>{const [l,t,i]=s.substr(1+k*3,3).split('').map(Number);
+      r[h.id]={l:l<SC.l.length?l:0,t:t<SC.t.length?t:0,i:i<SC.i.length?i:0};}); return r; };
+  let shared=null; try{shared=dec(new URLSearchParams(location.search).get('r'));}catch(e){}
+  let mine=blank(); try{const s=dec(localStorage.getItem(KEY)); if(s) mine=s;}catch(e){}
+  let showMine=false;
+  const label=(k,v)=>SC[k][v][1];
+  const box=document.getElementById('rrows');
+  box.innerHTML=ORDER.map(h=>`<div class="rrow" data-id="${h.id}" style="--accent:var(--c-${h.category})">
+    <div class="rname">${esc(h.label)}</div>
+    <div class="rsel">${['l','t','i'].map(k=>`<label><span>${NAMES[k]}</span><select data-k="${k}" aria-label="${NAMES[k]}: ${esc(h.label)}">${SC[k].map(([,txt],v)=>`<option value="${v}">${esc(txt)}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="rnote" hidden></div></div>`).join('');
+  const save=()=>{try{localStorage.setItem(KEY,enc(mine));}catch(e){}};
+  const link=()=>location.origin+location.pathname+'?r='+enc(mine)+'#rate';
+  function paint(){
+    let n=0;
+    box.querySelectorAll('.rrow').forEach(row=>{
+      const id=row.dataset.id, h=BY[id], m=mine[id];
+      row.querySelectorAll('select').forEach(s=>{s.value=m[s.dataset.k]; s.classList.toggle('set',m[s.dataset.k]>0);});
+      if(m.l&&m.t&&m.i) n++;
+      const lines=[];
+      if(shared&&(shared[id].l||shared[id].t||shared[id].i)){const s=shared[id]; lines.push(`<b>Shared</b> ${['l','t','i'].map(k=>esc(label(k,s[k]))).join(' · ')}`);}
+      if(showMine) lines.push(`<b>Mine</b> ${esc(h.futureContext.likelihood)} · ${esc(TIMING[h.timing])}`);
+      const note=row.querySelector('.rnote'); note.innerHTML=lines.join('<br>'); note.hidden=!lines.length;
+    });
+    document.getElementById('rcount').textContent=`${n} of ${ORDER.length} rated`;
+    const any=Object.values(mine).some(m=>m.l||m.t||m.i);
+    document.getElementById('rcopy').disabled=!any;
+    const mail=document.getElementById('rmail');
+    mail.href='mailto:ames.spencer@columbia.edu?subject='+encodeURIComponent('Urban AI harms ratings')+'&body='+encodeURIComponent(link());
+    mail.toggleAttribute('aria-disabled',!any); mail.style.pointerEvents=any?'':'none'; mail.style.opacity=any?'':'.45';
+  }
+  box.addEventListener('change',e=>{const s=e.target.closest('select'); if(!s) return;
+    mine[s.closest('.rrow').dataset.id][s.dataset.k]=+s.value; save(); paint();});
+  const mb=document.getElementById('rmine');
+  mb.onclick=()=>{showMine=!showMine; mb.setAttribute('aria-pressed',String(showMine));
+    mb.textContent=showMine?'Hide my readings':'Show my readings'; paint();};
+  const cb=document.getElementById('rcopy');
+  cb.onclick=async()=>{try{await navigator.clipboard.writeText(link()); const o=cb.textContent; cb.textContent='Copied'; setTimeout(()=>cb.textContent=o,1600);}catch(e){}};
+  document.getElementById('rprop').href='mailto:ames.spencer@columbia.edu?subject='+encodeURIComponent('Proposed urban AI harm');
+  paint();
+  if(shared&&location.hash==='#rate'){try{document.getElementById('rate').scrollIntoView();}catch(e){}}
+})();
+
+/* share */
+(function(){
+  const url=location.origin+location.pathname, t=document.title;
+  const e=encodeURIComponent;
+  document.getElementById('sh-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+e(url);
+  document.getElementById('sh-bs').href='https://bsky.app/intent/compose?text='+e(t+' '+url);
+  document.getElementById('sh-x').href='https://twitter.com/intent/tweet?url='+e(url)+'&text='+e(t);
+  ['sh-li','sh-bs','sh-x'].forEach(id=>document.getElementById(id).target='_blank');
+  const cp=document.getElementById('sh-cp');
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(url);
+    const o=cp.textContent;cp.textContent='Copied';setTimeout(()=>cp.textContent=o,1600);}catch(err){}};
+})();
+try{
+  if(location.hash&&BY[location.hash.slice(1)]) show(location.hash.slice(1),true);
+  else show(R[0].id,false,true);
+}catch(e){ show(R[0].id,false,true); }
+</script>
+</body>
+</html>

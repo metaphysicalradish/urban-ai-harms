@@ -49,7 +49,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 /* controls */
 .bar{position:sticky;top:0;z-index:30;background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--s2) 0}
 .bar-in{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
-.fset{display:flex;gap:2px;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:2px}
+.fset{display:flex;flex-wrap:wrap;max-width:100%;gap:2px;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:2px}
 .fset button{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;background:none;border:0;border-radius:1px;padding:.4rem .6rem;cursor:pointer;color:var(--soft);white-space:nowrap;transition:background .15s var(--ease),color .15s var(--ease)}
 .fset button:hover{color:var(--ink)}
 .fset button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
@@ -98,6 +98,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 .p-name{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.02em;margin:0;max-width:20ch}
 .x{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;background:none;border:1px solid var(--hair);border-radius:2px;padding:.4rem .6rem;cursor:pointer;color:var(--soft);flex:none}
 .x:hover{border-color:var(--rule);color:var(--ink)}
+.x:disabled{opacity:.45;cursor:default}
 .tags{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0 0}
 .tag{font-family:var(--mono);font-size:.6875rem;letter-spacing:.05em;border-radius:2px;padding:.28rem .5rem;border:1px solid var(--rule);color:var(--soft)}
 .tag.now{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -137,6 +138,27 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 .coda-q cite{display:block;font-family:var(--mono);font-size:.6875rem;font-style:normal;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);margin-top:var(--s4)}
 .coda-a{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.3;letter-spacing:-.015em;max-width:26ch;margin:var(--s7) 0 0}
 .coda-b{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.25;letter-spacing:-.018em;max-width:28ch;margin:var(--s4) 0 0}
+.rate{padding-top:var(--s7);padding-bottom:var(--s6);border-top:1px solid var(--rule)}
+.rate h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 var(--s4)}
+.rhead,.rrow{display:grid;grid-template-columns:1fr;gap:var(--s1) var(--s2);align-items:center}
+.rhead{display:none;font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-bottom:var(--s1);border-bottom:1px solid var(--rule)}
+.rrow{padding:var(--s2) 0;border-bottom:1px solid var(--hair)}
+.rname{font-size:1.03rem;line-height:1.3;padding-left:var(--s2);border-left:3px solid var(--accent)}
+.rsel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+.rsel label{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.rsel select{font-family:var(--mono);font-size:.75rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.4rem .35rem;width:100%;min-width:0}
+.rsel select:focus{outline:none;border-color:var(--ink)}
+.rsel select.set{border-color:var(--ink)}
+.rnote{grid-column:1/-1;font-family:var(--mono);font-size:.6875rem;letter-spacing:.03em;color:var(--soft);line-height:1.6}
+.rnote b{font-weight:500;color:var(--ink)}
+.racts{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s4)}
+.racts a.x{text-decoration:none}
+@media(min-width:48rem){
+  .rhead{display:grid}
+  .rhead,.rrow{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr)}
+  .rsel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rhead .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+}
 .figwrap{margin:var(--s6) 0 0}
 .figwrap figcaption{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--soft);margin-bottom:var(--s3);max-width:52ch;line-height:1.7}
 .figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -245,6 +267,19 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
     <p class="coda-a">This taxonomy is not the answer; it is a sharper set of questions.</p>
     <p class="coda-b">Each row is an invitation to test, contest, and iterate before urban AI systems hard-code the answers for us.</p>
     <div class="band" id="band" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="rate wrap" id="rate">
+  <h2>Rate the harms</h2>
+  <div class="rhead" aria-hidden="true"><span>Harm</span><span class="hs"><span>Likelihood</span><span>Timeframe</span><span>Impact</span></span></div>
+  <div id="rrows"></div>
+  <div class="racts">
+    <span class="tally" id="rcount"></span>
+    <button class="x" id="rmine" aria-pressed="false">Show my readings</button>
+    <button class="x" id="rcopy">Copy link to your ratings</button>
+    <a class="x" id="rmail" href="#">Email your ratings</a>
+    <a class="x" id="rprop" href="#">Propose a harm</a>
   </div>
 </section>
 
@@ -1832,16 +1867,72 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
   set();
 })();
 
+
+/* ---- reader ratings: blind, shareable via ?r=, no server ---- */
+(function(){
+  const SC={
+    l:[['','—'],['low','Low'],['medium','Medium'],['high','High'],['certain','Certain']],
+    t:[['','—'],['present',TIMING.present],['within-10',TIMING['within-10']],['beyond-10',TIMING['beyond-10']]],
+    i:[['','—'],['low','Low'],['medium','Medium'],['high','High']]};
+  const NAMES={l:'Likelihood',t:'Timeframe',i:'Impact'};
+  const ORDER=DATA.categories.flatMap(c=>R.filter(h=>h.category===c.id));
+  const KEY='uah-ratings-v1';
+  const blank=()=>Object.fromEntries(ORDER.map(h=>[h.id,{l:0,t:0,i:0}]));
+  const enc=r=>'1'+ORDER.map(h=>''+r[h.id].l+r[h.id].t+r[h.id].i).join('');
+  const dec=s=>{ if(!s||s[0]!=='1'||s.length!==1+ORDER.length*3||/[^0-9]/.test(s)) return null;
+    const r=blank(); ORDER.forEach((h,k)=>{const [l,t,i]=s.substr(1+k*3,3).split('').map(Number);
+      r[h.id]={l:l<SC.l.length?l:0,t:t<SC.t.length?t:0,i:i<SC.i.length?i:0};}); return r; };
+  let shared=null; try{shared=dec(new URLSearchParams(location.search).get('r'));}catch(e){}
+  let mine=blank(); try{const s=dec(localStorage.getItem(KEY)); if(s) mine=s;}catch(e){}
+  let showMine=false;
+  const label=(k,v)=>SC[k][v][1];
+  const box=document.getElementById('rrows');
+  box.innerHTML=ORDER.map(h=>`<div class="rrow" data-id="${h.id}" style="--accent:var(--c-${h.category})">
+    <div class="rname">${esc(h.label)}</div>
+    <div class="rsel">${['l','t','i'].map(k=>`<label><span>${NAMES[k]}</span><select data-k="${k}" aria-label="${NAMES[k]}: ${esc(h.label)}">${SC[k].map(([,txt],v)=>`<option value="${v}">${esc(txt)}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="rnote" hidden></div></div>`).join('');
+  const save=()=>{try{localStorage.setItem(KEY,enc(mine));}catch(e){}};
+  const link=()=>location.origin+location.pathname+'?r='+enc(mine)+'#rate';
+  function paint(){
+    let n=0;
+    box.querySelectorAll('.rrow').forEach(row=>{
+      const id=row.dataset.id, h=BY[id], m=mine[id];
+      row.querySelectorAll('select').forEach(s=>{s.value=m[s.dataset.k]; s.classList.toggle('set',m[s.dataset.k]>0);});
+      if(m.l&&m.t&&m.i) n++;
+      const lines=[];
+      if(shared&&(shared[id].l||shared[id].t||shared[id].i)){const s=shared[id]; lines.push(`<b>Shared</b> ${['l','t','i'].map(k=>esc(label(k,s[k]))).join(' · ')}`);}
+      if(showMine) lines.push(`<b>Mine</b> ${esc(h.futureContext.likelihood)} · ${esc(TIMING[h.timing])}`);
+      const note=row.querySelector('.rnote'); note.innerHTML=lines.join('<br>'); note.hidden=!lines.length;
+    });
+    document.getElementById('rcount').textContent=`${n} of ${ORDER.length} rated`;
+    const any=Object.values(mine).some(m=>m.l||m.t||m.i);
+    document.getElementById('rcopy').disabled=!any;
+    const mail=document.getElementById('rmail');
+    mail.href='mailto:ames.spencer@columbia.edu?subject='+encodeURIComponent('Urban AI harms ratings')+'&body='+encodeURIComponent(link());
+    mail.toggleAttribute('aria-disabled',!any); mail.style.pointerEvents=any?'':'none'; mail.style.opacity=any?'':'.45';
+  }
+  box.addEventListener('change',e=>{const s=e.target.closest('select'); if(!s) return;
+    mine[s.closest('.rrow').dataset.id][s.dataset.k]=+s.value; save(); paint();});
+  const mb=document.getElementById('rmine');
+  mb.onclick=()=>{showMine=!showMine; mb.setAttribute('aria-pressed',String(showMine));
+    mb.textContent=showMine?'Hide my readings':'Show my readings'; paint();};
+  const cb=document.getElementById('rcopy');
+  cb.onclick=async()=>{try{await navigator.clipboard.writeText(link()); const o=cb.textContent; cb.textContent='Copied'; setTimeout(()=>cb.textContent=o,1600);}catch(e){}};
+  document.getElementById('rprop').href='mailto:ames.spencer@columbia.edu?subject='+encodeURIComponent('Proposed urban AI harm');
+  paint();
+  if(shared&&location.hash==='#rate'){try{document.getElementById('rate').scrollIntoView();}catch(e){}}
+})();
+
 /* share */
 (function(){
-  const url=location.href.split('#')[0], t=document.title;
+  const url=location.origin+location.pathname, t=document.title;
   const e=encodeURIComponent;
   document.getElementById('sh-li').href='https://www.linkedin.com/sharing/share-offsite/?url='+e(url);
   document.getElementById('sh-bs').href='https://bsky.app/intent/compose?text='+e(t+' '+url);
   document.getElementById('sh-x').href='https://twitter.com/intent/tweet?url='+e(url)+'&text='+e(t);
   ['sh-li','sh-bs','sh-x'].forEach(id=>document.getElementById(id).target='_blank');
   const cp=document.getElementById('sh-cp');
-  cp.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(url);
     const o=cp.textContent;cp.textContent='Copied';setTimeout(()=>cp.textContent=o,1600);}catch(err){}};
 })();
 try{
