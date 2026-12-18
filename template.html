@@ -151,14 +151,32 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 .rsel select.set{border-color:var(--ink)}
 .rnote{grid-column:1/-1;font-family:var(--mono);font-size:.6875rem;letter-spacing:.03em;color:var(--soft);line-height:1.6}
 .rnote b{font-weight:500;color:var(--ink)}
-.racts{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s4)}
-.racts a.x{text-decoration:none}
 @media(min-width:48rem){
   .rhead{display:grid}
   .rhead,.rrow{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr)}
   .rsel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .rhead .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
 }
+.rbar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
+.rform{display:grid;gap:var(--s3);max-width:38rem;margin-top:var(--s5)}
+.fld{display:grid;gap:var(--s1);font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;color:var(--soft)}
+.fld input,.fld textarea{font-family:var(--body);font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.55rem .65rem;width:100%;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.go{justify-self:start;font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:0;border-radius:2px;padding:.95rem 1.6rem;cursor:pointer}
+.go:hover{opacity:.88}
+.go:disabled{opacity:.4;cursor:default}
+.rstat{font-family:var(--mono);font-size:.75rem;color:var(--ink);margin:0;min-height:1.2em}
+.rpriv{font-family:var(--mono);font-size:.6875rem;line-height:1.7;color:var(--soft);margin:0}
+.rshare{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--hair)}
+.rshare a.x{text-decoration:none}
+.prop{margin-top:var(--s5)}
+.prop summary,.fold summary{cursor:pointer;list-style:none}
+.prop summary::-webkit-details-marker,.fold summary::-webkit-details-marker{display:none}
+.prop summary{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;display:inline-block;border:1px solid var(--rule);border-radius:2px;padding:.55rem .8rem}
+.prop summary::after,.fold summary h2::after{content:" +";color:var(--soft)}
+.prop[open] summary::after,.fold[open] summary h2::after{content:" \2013"}
+.fold summary h2{margin:0}
+.fold[open] summary h2{margin:0 0 var(--s5)}
 .figwrap{margin:var(--s6) 0 0}
 .figwrap figcaption{font-family:var(--mono);font-size:.6875rem;letter-spacing:.04em;color:var(--soft);margin-bottom:var(--s3);max-width:52ch;line-height:1.7}
 .figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -173,23 +191,19 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 #chord .nd:hover .lbl,#chord .nd.hi .lbl{fill:var(--ink);font-weight:500}
 
 /* ack + refs */
-.meth{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--rule)}
+.meth{padding-top:var(--s5);padding-bottom:var(--s5);border-top:1px solid var(--rule)}
 .ack{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
-.cite{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
+.cite{padding-top:var(--s5);padding-bottom:var(--s5);border-top:1px solid var(--hair)}
 .cite h2{margin:0 0 var(--s5)}
-".citeblock{font-family:var(--mono);font-size:.75rem;line-height:1.8;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:var(--s3);color:var(--soft);max-width:44ch}
+.citeblock{font-family:var(--mono);font-size:.75rem;line-height:1.8;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:var(--s3);color:var(--soft);max-width:44ch}
 .contact{font-family:var(--mono);font-size:.75rem;line-height:1.8;color:var(--soft);max-width:44ch;margin:var(--s3) 0 0}
 .ack ul{margin:0;padding:0;list-style:none;max-width:38rem;font-size:1.03rem}
 .ack li{margin-bottom:var(--s2)}
-.refs{padding-top:var(--s6);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
+.refs{padding-top:var(--s5);padding-bottom:var(--s5);border-top:1px solid var(--hair)}
 .refs ol{margin:0;padding:0;list-style:none;columns:1;font-size:.875rem;line-height:1.6;color:var(--soft)}
 @media(min-width:56rem){.refs ol{columns:2;column-gap:var(--s6)}}
 .refs li{margin-bottom:var(--s3);break-inside:avoid}
 .refs .k{font-family:var(--mono);font-size:.6875rem;color:var(--ink);display:block}
-.share{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);padding-top:var(--s6);padding-bottom:var(--s5);border-top:1px solid var(--hair);font-family:var(--mono);font-size:.8125rem}
-.share-l{letter-spacing:.13em;text-transform:uppercase;font-size:.6875rem;color:var(--soft);margin-right:var(--s2)}
-.share a,.share button{font-family:var(--mono);font-size:.8125rem;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.42rem .7rem;cursor:pointer;text-decoration:none}
-.share a:hover,.share button:hover{border-color:var(--rule)}
 footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var(--s6);font-family:var(--mono);font-size:.6875rem;color:var(--soft);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s4)}
 .zoom{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;gap:2px;background:var(--card);border:1px solid var(--rule);border-radius:2px;padding:2px;box-shadow:0 1px 8px rgba(25,33,30,.10)}
 .zoom button{font-family:var(--mono);font-size:.8125rem;line-height:1;background:none;border:0;border-radius:1px;width:2rem;height:2rem;cursor:pointer;color:var(--soft)}
@@ -261,7 +275,7 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
 <div class="txt" style="margin-top:var(--s6)"><p>I can also imagine a few research threads that this taxonomy would be helpful for: (1) mapping every harm to the tool classes most likely to cause it (camera analytics, predictive-pricing engines, LLM civic chatbots) so regulators can work in product verticals, not abstractions. (2) Run a gap-analysis that directly compares this taxonomy to existing city AI rulesets; my initial research shows some harms (e.g. Anxiety / Isolation / Dignity Loss) are almost always missing (Beroche et al. 2023, Ajuntament Barcelona 2021). (3) Track a handful of live pilots over five years to see whether these predictions hold up in practice.</p></div>
   <div class="coda">
     <blockquote class="coda-q">
-      <p>“Technology is the answer – but first we must agree on the question”</p>
+      <p>“Technology is the answer, but what was the question?”</p>
       <cite>Cedric Price, 1966</cite>
     </blockquote>
     <p class="coda-a">This taxonomy is not the answer; it is a sharper set of questions.</p>
@@ -274,17 +288,36 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
   <h2>Rate the harms</h2>
   <div class="rhead" aria-hidden="true"><span>Harm</span><span class="hs"><span>Likelihood</span><span>Timeframe</span><span>Impact</span></span></div>
   <div id="rrows"></div>
-  <div class="racts">
+  <div class="rbar">
     <span class="tally" id="rcount"></span>
-    <button class="x" id="rmine" aria-pressed="false">Show my readings</button>
-    <button class="x" id="rcopy">Copy link to your ratings</button>
-    <a class="x" id="rmail" href="#">Email your ratings</a>
-    <a class="x" id="rprop" href="#">Propose a harm</a>
+    <button class="x" id="rmine" aria-pressed="true">Hide author's ratings</button>
   </div>
+  <div class="rform">
+    <label class="fld"><span>Notes on your ratings (optional)</span><textarea id="rnotes" rows="3" maxlength="2000"></textarea></label>
+    <label class="fld"><span>Name or affiliation (optional)</span><input id="rname" type="text" maxlength="200" autocomplete="organization"></label>
+    <button class="go" id="rsubmit">Submit your ratings</button>
+    <p class="rstat" id="rstat" role="status"></p>
+    <p class="rpriv">Submissions go to the author's research spreadsheet and are anonymous unless you add a name.</p>
+  </div>
+  <div class="rshare">
+    <button class="x" id="rtext">Copy your results</button>
+    <a id="sh-li" class="x" href="#">LinkedIn</a><a id="sh-bs" class="x" href="#">Bluesky</a><a id="sh-x" class="x" href="#">X</a>
+    <button class="x" id="sh-cp">Copy link</button>
+  </div>
+  <details class="prop" id="prop">
+    <summary>Propose a harm</summary>
+    <div class="rform">
+      <label class="fld"><span>Harm</span><input id="pharm" type="text" maxlength="200"></label>
+      <label class="fld"><span>Why it belongs, with an example if you have one</span><textarea id="pwhy" rows="4" maxlength="3000"></textarea></label>
+      <label class="fld"><span>Name or affiliation (optional)</span><input id="pname" type="text" maxlength="200" autocomplete="organization"></label>
+      <button class="go" id="psubmit">Submit your proposal</button>
+      <p class="rstat" id="pstat" role="status"></p>
+    </div>
+  </details>
 </section>
 
 <section class="meth wrap">
-  <h2>Method</h2>
+  <details class="fold"><summary><h2>Method</h2></summary>
   <div class="txt">
     <p>This was inspired by an AI/algorithm/automation harms taxonomy I’ve been contributing to through the <a href="https://www.aiaaic.org/projects/ai-algorithmic-risks-harms-taxonomy">AIAAIC</a> (2025). My methodology has been to go through the AIAAIC taxonomy category-by-category and identify whether urban tech has had, or conceivably could have, relevant harms. For the sake of this capstone, I ultimately had to cut the taxonomy down to the 15 biggest harms.</p>
     <p>My goals with this harm taxonomy are in alignment with those stated by the <a href="https://www.aiaaic.org/projects/ai-algorithmic-risks-harms-taxonomy">AIAAIC</a> (2025):</p>
@@ -294,6 +327,7 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
       <li>Apply pressure on the organisations and individuals developing and deploying these systems to be more transparent, open and accountable</li>
     </ul>
   </div>
+  </details>
 </section>
 
 <section class="ack wrap">
@@ -309,25 +343,21 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
 </section>
 
 <section class="cite wrap">
-  <h2>How to cite</h2>
-  <div class="citeblock">Ames, S. (2025). <i>An Urban AI Harms Taxonomy</i>, version 1.0. Columbia University. ORCID 0009-0000-2259-9569.</div>
+  <details class="fold"><summary><h2>How to cite</h2></summary>
+  <div class="citeblock">Ames, S. (2026). <i>An Urban AI Harms Taxonomy</i>, version 1.1. Columbia University. ORCID 0009-0000-2259-9569.</div>
+  </details>
   <p class="contact">Spencer Ames &middot; Columbia University<br>
     <a href="mailto:ames.spencer@columbia.edu">ames.spencer@columbia.edu</a><br>
     <a href="https://orcid.org/0009-0000-2259-9569">ORCID 0009-0000-2259-9569</a></p>
 </section>
 
 <section class="refs wrap">
-  <h2>Works cited</h2>
+  <details class="fold"><summary><h2>Works cited</h2></summary>
   <ol id="reflist"></ol>
+  </details>
 </section>
 
-<section class="share wrap">
-  <span class="share-l">Share</span>
-  <a id="sh-li" href="#">LinkedIn</a><a id="sh-bs" href="#">Bluesky</a><a id="sh-x" href="#">X</a>
-  <button id="sh-cp">Copy link</button>
-</section>
-
-<footer class="wrap"><span>Spencer Ames</span><span>Version 1.0</span></footer>
+<footer class="wrap"><span>Spencer Ames</span><span>Version 1.1</span></footer>
 
 <script>
 const DATA = __TAXONOMY_DATA__;
@@ -519,12 +549,17 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
 })();
 
 
-/* ---- reader ratings: blind, shareable via ?r=, no server ---- */
+/* ---- reader ratings: author's ratings shown by default, submit to a Google Form, shareable via ?r= ---- */
 (function(){
+  /* Google Form wiring. action = the form's .../formResponse URL; the rest are its entry.NNN ids.
+     While action is empty, Submit opens an email instead, so nothing is lost. */
+  const FORM={action:'', ratings:'', notes:'', name:'', harm:'', why:'', meta:''};
+  const MAIL='ames.spencer@columbia.edu';
   const SC={
     l:[['','—'],['low','Low'],['medium','Medium'],['high','High'],['certain','Certain']],
     t:[['','—'],['present',TIMING.present],['within-10',TIMING['within-10']],['beyond-10',TIMING['beyond-10']]],
     i:[['','—'],['low','Low'],['medium','Medium'],['high','High']]};
+  const EMO={l:['⬜','🟩','🟨','🟧','🟥'],t:['⬜','🟥','🟧','🟨'],i:['⬜','🟩','🟨','🟥']};
   const NAMES={l:'Likelihood',t:'Timeframe',i:'Impact'};
   const ORDER=DATA.categories.flatMap(c=>R.filter(h=>h.category===c.id));
   const KEY='uah-ratings-v1';
@@ -535,15 +570,27 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
       r[h.id]={l:l<SC.l.length?l:0,t:t<SC.t.length?t:0,i:i<SC.i.length?i:0};}); return r; };
   let shared=null; try{shared=dec(new URLSearchParams(location.search).get('r'));}catch(e){}
   let mine=blank(); try{const s=dec(localStorage.getItem(KEY)); if(s) mine=s;}catch(e){}
-  let showMine=false;
+  let showAuthor=true, authorAtFirst=null;
+  const $=id=>document.getElementById(id);
   const label=(k,v)=>SC[k][v][1];
-  const box=document.getElementById('rrows');
+  const any=()=>Object.values(mine).some(m=>m.l||m.t||m.i);
+  const box=$('rrows');
   box.innerHTML=ORDER.map(h=>`<div class="rrow" data-id="${h.id}" style="--accent:var(--c-${h.category})">
     <div class="rname">${esc(h.label)}</div>
     <div class="rsel">${['l','t','i'].map(k=>`<label><span>${NAMES[k]}</span><select data-k="${k}" aria-label="${NAMES[k]}: ${esc(h.label)}">${SC[k].map(([,txt],v)=>`<option value="${v}">${esc(txt)}</option>`).join('')}</select></label>`).join('')}</div>
     <div class="rnote" hidden></div></div>`).join('');
   const save=()=>{try{localStorage.setItem(KEY,enc(mine));}catch(e){}};
   const link=()=>location.origin+location.pathname+'?r='+enc(mine)+'#rate';
+  function resultText(){
+    const groups=DATA.categories.map(c=>ORDER.filter(h=>h.category===c.id));
+    const row=k=>groups.map(g=>g.map(h=>EMO[k][mine[h.id][k]]).join('')).join(' ');
+    const n=ORDER.filter(h=>{const m=mine[h.id];return m.l&&m.t&&m.i;}).length;
+    const now=ORDER.filter(h=>mine[h.id].t===1).length, hi=ORDER.filter(h=>mine[h.id].i===3).length;
+    return [`How I rate ${ORDER.length} urban AI harms (${n}/${ORDER.length})`,'',
+      `${row('l')} likelihood`,`${row('t')} timeframe`,`${row('i')} impact`,'',
+      `${now} already happening · ${hi} high impact`,'',
+      `Rate them yourself: ${link()}`].join('\n');
+  }
   function paint(){
     let n=0;
     box.querySelectorAll('.rrow').forEach(row=>{
@@ -551,27 +598,54 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
       row.querySelectorAll('select').forEach(s=>{s.value=m[s.dataset.k]; s.classList.toggle('set',m[s.dataset.k]>0);});
       if(m.l&&m.t&&m.i) n++;
       const lines=[];
+      if(showAuthor) lines.push(`<b>Author's rating</b> ${esc(h.futureContext.likelihood)} · ${esc(TIMING[h.timing])}`);
       if(shared&&(shared[id].l||shared[id].t||shared[id].i)){const s=shared[id]; lines.push(`<b>Shared</b> ${['l','t','i'].map(k=>esc(label(k,s[k]))).join(' · ')}`);}
-      if(showMine) lines.push(`<b>Mine</b> ${esc(h.futureContext.likelihood)} · ${esc(TIMING[h.timing])}`);
       const note=row.querySelector('.rnote'); note.innerHTML=lines.join('<br>'); note.hidden=!lines.length;
     });
-    document.getElementById('rcount').textContent=`${n} of ${ORDER.length} rated`;
-    const any=Object.values(mine).some(m=>m.l||m.t||m.i);
-    document.getElementById('rcopy').disabled=!any;
-    const mail=document.getElementById('rmail');
-    mail.href='mailto:ames.spencer@columbia.edu?subject='+encodeURIComponent('Urban AI harms ratings')+'&body='+encodeURIComponent(link());
-    mail.toggleAttribute('aria-disabled',!any); mail.style.pointerEvents=any?'':'none'; mail.style.opacity=any?'':'.45';
+    $('rcount').textContent=`${n} of ${ORDER.length} rated`;
+    $('rtext').disabled=!any();
+    if(!$('rsubmit').dataset.sent) $('rsubmit').disabled=!any();
   }
+  function fresh(){const b=$('rsubmit'); delete b.dataset.sent; b.textContent='Submit your ratings'; $('rstat').textContent='';}
   box.addEventListener('change',e=>{const s=e.target.closest('select'); if(!s) return;
-    mine[s.closest('.rrow').dataset.id][s.dataset.k]=+s.value; save(); paint();});
-  const mb=document.getElementById('rmine');
-  mb.onclick=()=>{showMine=!showMine; mb.setAttribute('aria-pressed',String(showMine));
-    mb.textContent=showMine?'Hide my readings':'Show my readings'; paint();};
-  const cb=document.getElementById('rcopy');
-  cb.onclick=async()=>{try{await navigator.clipboard.writeText(link()); const o=cb.textContent; cb.textContent='Copied'; setTimeout(()=>cb.textContent=o,1600);}catch(e){}};
-  document.getElementById('rprop').href='mailto:ames.spencer@columbia.edu?subject='+encodeURIComponent('Proposed urban AI harm');
+    if(authorAtFirst===null) authorAtFirst=showAuthor;
+    mine[s.closest('.rrow').dataset.id][s.dataset.k]=+s.value; save(); fresh(); paint();});
+  $('rnotes').addEventListener('input',fresh);
+  const mb=$('rmine');
+  mb.onclick=()=>{showAuthor=!showAuthor; mb.setAttribute('aria-pressed',String(showAuthor));
+    mb.textContent=showAuthor?"Hide author's ratings":"Show author's ratings"; paint();};
+
+  async function post(fields){
+    const body=new URLSearchParams();
+    Object.entries(fields).forEach(([k,v])=>{if(FORM[k]&&v) body.append(FORM[k],v);});
+    await fetch(FORM.action,{method:'POST',mode:'no-cors',body});
+  }
+  const meta=extra=>['v'+DATA.meta.version,extra].filter(Boolean).join('; ');
+  function mail(subject,text){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);}
+
+  $('rsubmit').onclick=async()=>{
+    const b=$('rsubmit'), st=$('rstat'); if(!any()) return;
+    const f={ratings:enc(mine),notes:$('rnotes').value.trim(),name:$('rname').value.trim(),
+      meta:meta(`author shown at first rating: ${authorAtFirst===null?'n/a':authorAtFirst?'yes':'no'}; from shared link: ${shared?'yes':'no'}`)};
+    b.disabled=true;
+    if(!FORM.action){mail('Urban AI harms ratings',[link(),f.notes,f.name].filter(Boolean).join('\n\n')); b.disabled=false; return;}
+    try{await post(f); b.dataset.sent='1'; b.textContent='Submitted'; st.textContent='Thank you. Your ratings were submitted.';}
+    catch(e){b.disabled=false; st.textContent='That did not go through. Check your connection and try again.';}
+  };
+  $('psubmit').onclick=async()=>{
+    const st=$('pstat'), harm=$('pharm').value.trim(), why=$('pwhy').value.trim(), name=$('pname').value.trim();
+    if(!harm){st.textContent='Add a name for the harm first.'; $('pharm').focus(); return;}
+    const b=$('psubmit'); b.disabled=true;
+    if(!FORM.action){mail('Proposed urban AI harm',[harm,why,name].filter(Boolean).join('\n\n')); b.disabled=false; return;}
+    try{await post({harm,why,name,meta:meta('proposal')}); st.textContent='Thank you. Your proposal was submitted.';
+      $('pharm').value=''; $('pwhy').value='';}
+    catch(e){st.textContent='That did not go through. Check your connection and try again.';}
+    b.disabled=false;
+  };
+  const tb=$('rtext');
+  tb.onclick=async()=>{try{await navigator.clipboard.writeText(resultText()); const o=tb.textContent; tb.textContent='Copied'; setTimeout(()=>tb.textContent=o,1600);}catch(e){}};
+  window.__uahResultText=resultText;
   paint();
-  if(shared&&location.hash==='#rate'){try{document.getElementById('rate').scrollIntoView();}catch(e){}}
 })();
 
 /* share */
