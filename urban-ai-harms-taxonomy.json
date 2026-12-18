@@ -1,0 +1,1391 @@
+{
+  "meta": {
+    "title": "An Urban AI Harms Taxonomy",
+    "version": "1.0",
+    "author": "Spencer Ames",
+    "affiliation": "Columbia University",
+    "email": "ames.spencer@columbia.edu",
+    "orcid": "0009-0000-2259-9569",
+    "origin": "BlueDot Impact AI Governance capstone",
+    "relatedWork": "AIAAIC AI, Algorithmic and Automation Harms Taxonomy (general purpose); this taxonomy is urban and civic specific",
+    "extractionNote": "v0 faithful extraction. Source wording preserved verbatim, including British spellings and typos, so that normalization remains an explicit decision rather than a silent edit. Fields likelihood, magnitude, and imminence hold raw source strings.",
+    "categoryCount": 8,
+    "harmCount": 15,
+    "derivedFields": "causalRole, timing and related are derived, not in the source document. Edit them by hand here or in the HTML file. causalRole follows the conclusion's own up-stream / down-stream distinction. timing buckets the imminence prose. related is the bidirectional expansion of implicitRelationships.edges."
+  },
+  "categories": [
+    {
+      "id": "autonomy",
+      "label": "Autonomy",
+      "definition": "Loss of or restrictions to the ability or rights of an individual, group or entity to make decisions and control their identity and/or output due to the use or misuse of a technology system or set of systems",
+      "harmCount": 1
+    },
+    {
+      "id": "physical",
+      "label": "Physical",
+      "definition": "Physical injury to an individual or group, or damage to physical property due to the use or misuse of a technology system or set of systems",
+      "harmCount": 1
+    },
+    {
+      "id": "psychological",
+      "label": "Psychological",
+      "definition": "Impairment of the psychological mental health and wellbeing of an individual, group or organisation due to the use or misuse of a technology system or set of systems",
+      "harmCount": 1
+    },
+    {
+      "id": "financial-business",
+      "label": "Financial & Business",
+      "definition": "Damage to the financial interests of an individual or group, or to the strategic, operational, legal or financial interests of a business due to the use or misuse of a technology system or set of systems",
+      "harmCount": 1
+    },
+    {
+      "id": "human-rights-civil-liberties",
+      "label": "Human Rights & Civil Liberties",
+      "definition": "Use or misuse of a technology system in a manner that compromises fundamental human rights and freedoms",
+      "harmCount": 5
+    },
+    {
+      "id": "societal-cultural",
+      "label": "Societal & Cultural",
+      "definition": "Harms affecting the functioning of societies, communities and economies caused directly or indirectly by the use or misuse of a technology system or set of systems",
+      "harmCount": 2
+    },
+    {
+      "id": "political-economic",
+      "label": "Political & Economic",
+      "definition": "Damage to core political and economic institutions and the effective delivery of government services caused by the use or misuse of a technology system or set of systems",
+      "harmCount": 3
+    },
+    {
+      "id": "environmental",
+      "label": "Environmental",
+      "definition": "Damage to the environment caused by the use or misuse of a technology system or set of systems",
+      "harmCount": 1
+    }
+  ],
+  "harms": [
+    {
+      "id": "autonomy-agency-loss",
+      "category": "autonomy",
+      "label": "Autonomy / Agency loss",
+      "definition": "Loss of an individual, group or organisation's ability to make informed decisions or pursue goals",
+      "originalExample": [
+        "Automated HR system mysteriously fires software engineer"
+      ],
+      "urbanTechVersion": [
+        "Historical top-down planning and underregulated urban economic development stripped people of their autonomy and right to the city (Lefebvre 1968).",
+        "Contemporary smart-city governance often repeats these mistakes, but now treating people as “dividual sensing nodes” whose choices are limited to pre-coded options (Krivý 2016).",
+        "Democratic deliberation and human discretion could continue to shrink such that everyday autonomy is exercised only inside parameters set by opaque optimization engines"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Smart cities are just the newest society of control",
+          "source": "Krivý 2016",
+          "url": "https://journals.sagepub.com/doi/abs/10.1177/1473095216645631"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Already widespread. Algorithmic planning within 10 years"
+      },
+      "citations": [
+        "Lefebvre 1968",
+        "Krivy 2016"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "present",
+      "related": {
+        "feeds": [],
+        "fedBy": [
+          [
+            "value-lock-in",
+            false
+          ],
+          [
+            "privacy-loss",
+            false
+          ]
+        ],
+        "overlaps": [
+          [
+            "erosion-civil-political-freedoms",
+            false
+          ]
+        ]
+      },
+      "refs": [
+        [
+          "Lefebvre 1968",
+          "Lefebvre, H. (1968). The Right to the City. The Anarchist Library.",
+          "https://theanarchistlibrary.org/library/henri-lefebvre-right-to-the-city"
+        ],
+        [
+          "Krivy 2016",
+          "Krivý, M. (2016). Towards a critique of cybernetic urbanism: The smart city and the society of control. Planning Theory.",
+          "https://journals.sagepub.com/doi/abs/10.1177/1473095216645631"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Automated HR system mysteriously fires software engineer",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/automated-hr-system-mysteriously-fires-software-engineer"
+        ]
+      ]
+    },
+    {
+      "id": "bodily-injury",
+      "category": "physical",
+      "label": "Bodily injury",
+      "definition": "Physical pain, injury, illness, or disease suffered by an individual or group due to the malfunction, use or misuse of a technology system",
+      "originalExample": [
+        "Cruise AV drags pedestrian across San Francisco street"
+      ],
+      "urbanTechVersion": [
+        "Could automated city infrastructure (self-driving public transportation, robotics for city maintenance and emergency service, etc.) malfunction and cause physical injury? (Yigitcanlar et al. 2019)",
+        "Adversarial context is even more likely, such as police misuse of drones, robots, sonic weapons, and other directly harmful technologies (Beroche et al. 2023)"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Cruise AV drags pedestrian across San Francisco street",
+          "source": "AIAAIC 2023",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/cruise-av-injures-pedestrian-has-license-revoked"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Medium/High",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Widespread within 10 years"
+      },
+      "citations": [
+        "Yigitcanlar et al. 2019",
+        "Beroche et al. 2023",
+        "AIAAIC 2023"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "within-10",
+      "related": {
+        "feeds": [],
+        "fedBy": [
+          [
+            "critical-infrastructure-damage",
+            false
+          ],
+          [
+            "environmental-damage-resource-depletion",
+            false
+          ]
+        ],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Yigitcanlar et al. 2019",
+          "Yigitcanlar, T., Wilson, M., & Kamruzzaman, M. (2019). Disruptive Impacts of Automated Driving Systems on the Built Environment and Land Use. Journal of Open Innovation.",
+          "https://www.sciencedirect.com/science/article/pii/S2199853122004048"
+        ],
+        [
+          "Beroche et al. 2023",
+          "Beroche, H., Chubinidze, A., & Goelzer, L. (2023). Geopolitics of Smart Cities: Expression of soft power and new order. Urban AI.",
+          "https://urbanai.fr/wp-content/uploads/2023/03/Geopolitics-of-Smart-Cities.pdf"
+        ],
+        [
+          "AIAAIC 2023",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Cruise AV drags pedestrian across San Francisco street",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/cruise-av-injures-pedestrian-has-license-revoked"
+        ]
+      ]
+    },
+    {
+      "id": "anxiety-isolation-dignity-loss",
+      "category": "psychological",
+      "label": "Anxiety / Isolation / Dignity Loss",
+      "definition": "An individual's or group's feeling of fear/depression, social detachment, or shame as a result of use or misuse of a technology system",
+      "originalExample": [
+        "Belgian man commits suicide after bot relationship"
+      ],
+      "urbanTechVersion": [
+        "When AI-driven systems optimize the city for individual convenience rather than shared experience, do they hollow-out the informal social bonds that make urban life resilient? Do systems treat people, particularly vulnerable populations such as the homeless, as data points in a way that diminishes personal dignity? (Leszczynski 2019)",
+        "Psychologically degrading outcomes often reinforce one another over time."
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Anxiety and isolation from platform urbanism",
+          "source": "Leszczynski 2019",
+          "url": "https://journals.sagepub.com/doi/abs/10.1177/0263775819878721"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "High",
+        "magnitude": "Medium city-wide; high for digitally excluded or stigmatised groups",
+        "notes": null,
+        "timeframe": "Widespread within 10 years"
+      },
+      "citations": [
+        "Leszczynski 2019"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "within-10",
+      "related": {
+        "feeds": [],
+        "fedBy": [
+          [
+            "privacy-loss",
+            false
+          ],
+          [
+            "job-loss",
+            false
+          ]
+        ],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Leszczynski 2019",
+          "Leszczynski, A. (2019). Glitchy vignettes of platform urbanism. Environment and Planning D.",
+          "https://journals.sagepub.com/doi/abs/10.1177/0263775819878721"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Belgian man commits suicide after bot relationship",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/belgian-man-commits-suicide-after-bot-relationship"
+        ]
+      ]
+    },
+    {
+      "id": "monopolization",
+      "category": "financial-business",
+      "label": "Monopolization",
+      "definition": "Abuse of market power through the control of prices, thereby limiting competition and creating unfair barriers to entry",
+      "originalExample": [
+        "Google fined for training Gemini on news content without consent"
+      ],
+      "urbanTechVersion": [
+        "Do large tech vendors lock in city contracts that keep out local businesses? Are local innovators crowded out by multinational smart-city platforms? (Ouwerkerk 2018)",
+        "Beyond the standard consumer value-degradation that comes with monopolies, urban AI tech monopolies come with particular harms/risks such as municipal inability to audit or modify black-box code"
+      ],
+      "examples": [
+        {
+          "label": "Example #1",
+          "text": "Vendor lock-in case studies from the Netherlands",
+          "source": "Ouwerkerk 2018",
+          "url": "https://www.rsm.nl/fileadmin/Faculty-Research/Centres/ECFEB/2018_thesis_Ouwerkerk_Smart_City_Platform_Interoperability_and_Vendor_Lock-in.pdf"
+        },
+        {
+          "label": "Example #2",
+          "text": "RealPage algorithm accused of artificially increasing rents",
+          "source": "AIAAIC 2022",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/realpage-algorithm-accused-of-artificially-increasing-rents"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "High",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Already widespread, accelerating"
+      },
+      "citations": [
+        "Ouwerkerk 2018",
+        "AIAAIC 2022"
+      ],
+      "mitigation": null,
+      "causalRole": "mechanism",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "institutional-trust-loss",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Ouwerkerk 2018",
+          "Ouwerkerk, R. (2018). Smart City Platform Interoperability and Vendor Lock-In. Rotterdam School of Management.",
+          "https://www.rsm.nl/fileadmin/Faculty-Research/Centres/ECFEB/2018_thesis_Ouwerkerk_Smart_City_Platform_Interoperability_and_Vendor_Lock-in.pdf"
+        ],
+        [
+          "AIAAIC 2022",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Google fined for training Gemini on news content without consent",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/google-fined-for-training-gemini-on-news-content-without-consent"
+        ]
+      ]
+    },
+    {
+      "id": "public-service-benefit-deterioration",
+      "category": "human-rights-civil-liberties",
+      "label": "Public Service & Benefit Deterioration",
+      "definition": "Wrongful denial, interruption, or degradation of access to welfare benefits, housing, food assistance, healthcare, education, transit, or other public services",
+      "originalExample": [
+        "'Flawed' UK welfare algorithm 'pushes people into poverty'"
+      ],
+      "urbanTechVersion": [
+        "Welfare eligibility engines, dynamic housing queues, AI chatbots for public services, and other benefit-management tech can mis-classify or lock out applicants",
+        "Up-stream risks amplify the harm, including algorithmic discrimination (bias baked into data, training techniques, etc.), digital divides (excluding those without smartphones, bank accounts, stable internet, etc.), and technological over-reliance (hard to fix; no offline fallback) (Ajuntament Barcelona 2021)."
+      ],
+      "examples": [
+        {
+          "label": "Example #1",
+          "text": "Parivar Pehchan Patra algorithm declares living people dead",
+          "source": "AIAAIC 2024",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/parivar-pehchan-patra-declares-living-people-dead"
+        },
+        {
+          "label": "Example #2",
+          "text": "Suzhou algorithmic social 'civility score' withdrawn after backlash",
+          "source": "AIAAIC 2023",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/suzhou-social-civility-score-trial"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "High",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Widespread within 5-10 years"
+      },
+      "citations": [
+        "Ajuntament Barcelona 2021",
+        "AIAAIC 2024",
+        "AIAAIC 2023"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "within-10",
+      "related": {
+        "feeds": [
+          [
+            "institutional-trust-loss",
+            false
+          ]
+        ],
+        "fedBy": [
+          [
+            "discrimination",
+            false
+          ],
+          [
+            "physical-digital-inaccessibility",
+            false
+          ],
+          [
+            "critical-infrastructure-damage",
+            false
+          ]
+        ],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Ajuntament Barcelona 2021",
+          "Ajuntament de Barcelona (2021). Mesura de Govern de l'estratègia municipal d'algoritmes i dades per a l'impuls ètic de la intel·ligència artificial.",
+          "https://ajuntament.barcelona.cat/premsa/wp-content/uploads/2021/04/Mesura-de-Govern-Intel-ligencia-artificial_cat-v2.47-ca-ES_.pdf"
+        ],
+        [
+          "AIAAIC 2024",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ],
+        [
+          "AIAAIC 2023",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "'Flawed' UK welfare algorithm 'pushes people into poverty'",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/flawed-uk-welfare-algorithm-pushes-people-into-poverty"
+        ]
+      ]
+    },
+    {
+      "id": "physical-digital-inaccessibility",
+      "category": "human-rights-civil-liberties",
+      "label": "Physical & Digital Inaccessibility",
+      "definition": "Physical or digital infrastructure, or the lack thereof, that unfairly restrict individual or groups from accessing spaces, using services, or exercising rights",
+      "originalExample": [
+        "CNAF fraud detection algorithm accused of exacerbating inequality"
+      ],
+      "urbanTechVersion": [
+        "Inaccessible infrastructure: Biometric turnstiles that fail for dark-skinned faces; “app-only” transit fares that lock out the unbanked; city chatbots in one language only (Beroche et al. 2023).",
+        "Lack thereof: AI vendors and data-rich landlords set de-facto rules for housing, mobility and utilities. Their optimization targets ROI, not equity, so capital, attention and amenities flow to high-yield districts while low-score zones suffer disinvestment (Caragliu & Del Bo 2023)."
+      ],
+      "examples": [
+        {
+          "label": "Example #1",
+          "text": "Smart cities tend to exacerbate digital divides",
+          "source": "Caragliu & Del Bo 2023",
+          "url": "https://www.nature.com/articles/s42949-023-00117-w"
+        },
+        {
+          "label": "Example #2",
+          "text": "OMNY replaces the MetroCard in New York. Card sales end and vending machines are removed, moving cash access off-station to third-party retail, while fare caps and transfers misfire",
+          "source": "amNewYork 2026; NY1 2026",
+          "url": "https://www.amny.com/news/mta-still-accepts-metrocards-omny-coin/"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "High",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Likely to slowly worsen over the next 10 years, which is good for practical harm but bad for societal recognition"
+      },
+      "citations": [
+        "Beroche et al. 2023",
+        "Caragliu & Del Bo 2023",
+        "amNewYork 2026",
+        "NY1 2026"
+      ],
+      "mitigation": null,
+      "causalRole": "mechanism",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "public-service-benefit-deterioration",
+            false
+          ]
+        ],
+        "fedBy": [
+          [
+            "discrimination",
+            false
+          ]
+        ],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Beroche et al. 2023",
+          "Beroche, H., Chubinidze, A., & Goelzer, L. (2023). Geopolitics of Smart Cities: Expression of soft power and new order. Urban AI.",
+          "https://urbanai.fr/wp-content/uploads/2023/03/Geopolitics-of-Smart-Cities.pdf"
+        ],
+        [
+          "Caragliu & Del Bo 2023",
+          "Caragliu, A., & Del Bo, C. F. (2023). Smart cities and the urban digital divide. npj Urban Sustainability.",
+          "https://www.nature.com/articles/s42949-023-00117-w"
+        ],
+        [
+          "amNewYork 2026",
+          "amNewYork (2026). The MTA still accepts MetroCards in the OMNY era.",
+          "https://www.amny.com/news/mta-still-accepts-metrocards-omny-coin/"
+        ],
+        [
+          "NY1 2026",
+          "NY1 (2026, July 29). OMNY complaints mount as some riders fail to get fare cap, transfers.",
+          "https://ny1.com/nyc/all-boroughs/news/2026/07/29/omny-complaints-mount-as-some-riders-fail-to-get-fare-cap--transfers"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "CNAF fraud detection algorithm accused of exacerbating inequality",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/cnaf-fraud-detection-algorithm-accused-of-exacerbating-inequality"
+        ]
+      ]
+    },
+    {
+      "id": "discrimination",
+      "category": "human-rights-civil-liberties",
+      "label": "Discrimination",
+      "definition": "Unfair or inadequate treatment or arbitrary distinction based on a person's race, ethnicity, age, gender, sexual preference, religion, national origin, marital status, disability, language, or other protected groups",
+      "originalExample": [
+        "State Farm automated fraud detection discriminates against Black homeowners"
+      ],
+      "urbanTechVersion": [
+        "Do city algorithms (for policing, housing, or resource allocation) discriminate or enable discrimination based on protected characteristics? (Galceran-Vercher & Rodríguez-Perez 2024)",
+        "Our existing governance mechanisms are particularly insufficient to account for some of this. For example, predictive-investment & rent-setting tools are already beginning to displace low-income residents without a benefits-entitlements trigger."
+      ],
+      "examples": [
+        {
+          "label": "Example #1",
+          "text": "Met Police admits Gangs Matrix database is racist and violates civil liberties",
+          "source": "AIAAIC 2024",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/met-police-faces-legal-action-over-racist-gangs-matrix-database"
+        },
+        {
+          "label": "Example #2",
+          "text": "Boston Public Schools bus scheduling algorithm discrimination",
+          "source": "AIAAIC 2023",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/boston-public-schools-bus-scheduling"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Already widespread, likely to worsen over the next 5-10 years"
+      },
+      "citations": [
+        "Galceran-Vercher & Rodriguez-Perez 2024",
+        "AIAAIC 2024",
+        "AIAAIC 2023"
+      ],
+      "mitigation": null,
+      "causalRole": "mechanism",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "public-service-benefit-deterioration",
+            false
+          ],
+          [
+            "physical-digital-inaccessibility",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Galceran-Vercher & Rodriguez-Perez 2024",
+          "Galceran-Vercher, M., & Rodríguez-Pérez, A. (2024). The Dark Side of Urban Artificial Intelligence. CIDOB.",
+          "https://www.cidob.org/sites/default/files/2024-07/55_CIDOB%20BRIEFINGS_ANG.pdf"
+        ],
+        [
+          "AIAAIC 2024",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ],
+        [
+          "AIAAIC 2023",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "State Farm automated fraud detection discriminates against Black homeowners",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/state-farm-automated-fraud-detection-discriminates-against-black-homeowners"
+        ]
+      ]
+    },
+    {
+      "id": "erosion-civil-political-freedoms",
+      "category": "human-rights-civil-liberties",
+      "label": "Erosion of Civil / Political Freedoms",
+      "definition": "Restrictions to or loss of people's rights to expression, assembly, association, liberty, and personal security",
+      "originalExample": [
+        "Meta accused of 'systemically' censoring pro-Palestinian content",
+        "Shanghai “AI prosecutor” stirs civil liberties concerns"
+      ],
+      "urbanTechVersion": [
+        "Do AI-enabled surveillance, predictive-enforcement, or other civic/political control systems chill public speech, deter collective action, or enable arbitrary detention? (Krivý 2016; Garbe & Maerz 2026)",
+        "Without transparency, democratic oversight, and robust appeal channels, civic participation and personal security are progressively constrained"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Ugandan police accused of using facial recognition to stifle Museveni term protests",
+          "source": "AIAAIC 2023",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/ugandan-police-accused-of-using-facial-recognition-to-stifle-museveni-term"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Already widespread, likely to worsen over the next 5-10 years"
+      },
+      "citations": [
+        "Krivy 2016",
+        "Garbe & Maerz 2026",
+        "AIAAIC 2023"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "present",
+      "related": {
+        "feeds": [],
+        "fedBy": [],
+        "overlaps": [
+          [
+            "autonomy-agency-loss",
+            false
+          ],
+          [
+            "institutional-trust-loss",
+            false
+          ]
+        ]
+      },
+      "refs": [
+        [
+          "Krivy 2016",
+          "Krivý, M. (2016). Towards a critique of cybernetic urbanism: The smart city and the society of control. Planning Theory.",
+          "https://journals.sagepub.com/doi/abs/10.1177/1473095216645631"
+        ],
+        [
+          "Garbe & Maerz 2026",
+          "Garbe, L., & Maerz, S. F. (2026). The rise of authoritarian informationalism: Escalating surveillance, manipulation, and control. Democratization, 33(1), 1–18.",
+          "https://doi.org/10.1080/13510347.2025.2579105"
+        ],
+        [
+          "AIAAIC 2023",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Meta accused of 'systemically' censoring pro-Palestinian content",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/meta-systemically-censors-pro-palestinian-content"
+        ],
+        [
+          "Shanghai “AI prosecutor” stirs civil liberties concerns",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/shanghai-ai-prosecutor"
+        ]
+      ]
+    },
+    {
+      "id": "privacy-loss",
+      "category": "human-rights-civil-liberties",
+      "label": "Privacy Loss",
+      "definition": "Unwarranted exposure of an individual's private information or unwarranted processing of personal data",
+      "originalExample": [
+        "Italy's privacy watchdog rules SARI Real-time facial recognition unlawful"
+      ],
+      "urbanTechVersion": [
+        "Smart-city operating layers often knit together cameras, microphones, BLE beacons, Wi-Fi probes, payment logs, license plate readers, and other track-and-trace methods. When these feeds are linked to AI analytics without strict purpose limitation and user rights, residents face secondary use of data in contexts they never consented to and heightened breach risk (Ajuntament Barcelona 2021)",
+        "Down-stream impacts include identity theft, anxiety/depression, or coercive behavioral nudging"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "LeaveHomeSafe, a digital contact tracing app in Hong Kong originally used for COVID, accused of invasive privacy practices",
+          "source": "Ng & Lin 2024",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11096232/"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Historical and ongoing, likely to worsen over the next 5-10 years"
+      },
+      "citations": [
+        "Ajuntament Barcelona 2021",
+        "Ng & Lin 2024"
+      ],
+      "mitigation": null,
+      "causalRole": "both",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "anxiety-isolation-dignity-loss",
+            false
+          ],
+          [
+            "autonomy-agency-loss",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Ajuntament Barcelona 2021",
+          "Ajuntament de Barcelona (2021). Mesura de Govern de l'estratègia municipal d'algoritmes i dades per a l'impuls ètic de la intel·ligència artificial.",
+          "https://ajuntament.barcelona.cat/premsa/wp-content/uploads/2021/04/Mesura-de-Govern-Intel-ligencia-artificial_cat-v2.47-ca-ES_.pdf"
+        ],
+        [
+          "Ng & Lin 2024",
+          "Ng, Y.-L., & Lin, Z. (2024). Between Technological Utopia and Dystopia: Online Expression of Compulsory Use of Surveillance Technology.",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC11096232/"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Italy's privacy watchdog rules SARI Real-time facial recognition unlawful",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/italys-privacy-watchdog-rules-sari-real-time-facial-recognition-unlawful"
+        ]
+      ]
+    },
+    {
+      "id": "cultural-dispossession-homogenization",
+      "category": "societal-cultural",
+      "label": "Cultural Dispossession / Homogenization",
+      "definition": "Intentional and/or unintentional erasure of cultural goods and values, such as ways of speaking, expressing humour, or sounds and voices that contribute to a cultural identity, or their inappropriate re-use in other cultures",
+      "originalExample": [
+        "FaceApp ethnicity filters prompts accusations of racism, stereotyping"
+      ],
+      "urbanTechVersion": [
+        "When urban-tech platforms flatten diverse ways of living into a handful of one-size-fits-all solutions, they can crowd out local languages, rituals, and aesthetics, or recycle them as marketable content stripped of context (Krivý 2016, Beroche et al. 2023)."
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Bodega AI automated 'Mom and Pop' stores accused of cultural appropriation",
+          "source": "AIAAIC 2023",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/bodega-ai-automated-mom-and-pop-stores"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "High in some domains, medium in others",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Harms accumulate quietly; often recognized only after physical heritage is gone or digital norms are locked-in (5-10 yr horizon)."
+      },
+      "citations": [
+        "Krivy 2016",
+        "Beroche et al. 2023",
+        "AIAAIC 2023"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "within-10",
+      "related": {
+        "feeds": [],
+        "fedBy": [
+          [
+            "value-lock-in",
+            false
+          ]
+        ],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Krivy 2016",
+          "Krivý, M. (2016). Towards a critique of cybernetic urbanism: The smart city and the society of control. Planning Theory.",
+          "https://journals.sagepub.com/doi/abs/10.1177/1473095216645631"
+        ],
+        [
+          "Beroche et al. 2023",
+          "Beroche, H., Chubinidze, A., & Goelzer, L. (2023). Geopolitics of Smart Cities: Expression of soft power and new order. Urban AI.",
+          "https://urbanai.fr/wp-content/uploads/2023/03/Geopolitics-of-Smart-Cities.pdf"
+        ],
+        [
+          "AIAAIC 2023",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "FaceApp ethnicity filters prompts accusations of racism, stereotyping",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/faceapp-ethnicity-filters-prompts-accusations-of-racism-stereotyping"
+        ]
+      ]
+    },
+    {
+      "id": "job-loss",
+      "category": "societal-cultural",
+      "label": "Job Loss / Losses",
+      "definition": "Replacement/displacement of human jobs by a technology system or set of systems, leading to increased unemployment, inequality, reduced consumer spending and social friction",
+      "originalExample": [
+        "NEDA replaces eating disorder helpline staff with chatbot"
+      ],
+      "urbanTechVersion": [
+        "If the city invests heavily in automation, does it displace certain types of workers (like taxi drivers or maintenance crews)? (Zwick & Spicer 2019)"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Ridehailing causes worldwide job losses for taxi drivers, and ride-hailing drivers face precarious conditions",
+          "source": "Zwick & Spicer 2019",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/14649357.2019.1629197"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": "AI will likely trigger the most significant automation period since industrialization (10 yr horizon)",
+        "timeframe": "Historical and ongoing"
+      },
+      "citations": [
+        "Zwick & Spicer 2019"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "anxiety-isolation-dignity-loss",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Zwick & Spicer 2019",
+          "Zwick, A., Spicer, Z., & Bates, L. K. (2019). Blight or Remedy: Understanding Ridehailing's Role in the Precarious Gig Economy. Planning Theory & Practice.",
+          "https://www.tandfonline.com/doi/full/10.1080/14649357.2019.1629197"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "NEDA replaces eating disorder helpline staff with chatbot",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/neda-replaces-eating-disorder-helpline-staff-with-chatbot"
+        ]
+      ]
+    },
+    {
+      "id": "critical-infrastructure-damage",
+      "category": "political-economic",
+      "label": "Critical Infrastructure Damage",
+      "definition": "Damage, disruption to or destruction of systems essential to the functioning and safety of a nation or state, including energy, transport, health, finance and communication systems",
+      "originalExample": [
+        "Nation state hackers use ChatGPT to improve cyberattacks"
+      ],
+      "urbanTechVersion": [
+        "Think of power grids, water supplies, or traffic control systems that are susceptible to hacks or system failures (Trapenberg Frick et al. 2021)",
+        "AI agents may also mis-coordinate interdependent systems (e.g. power ↔ transit), triggering city-wide outages.",
+        "Cascading cyber-physical failure (e.g., sensor outage → mis-timed traffic signals → gridlock → ambulance delays → fatalities) is a similar risk"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Survey of cybersecurity experts finds emergency and security alert systems to be most vulnerable urban tech",
+          "source": "Trapenberg Frick et al. 2021",
+          "url": "https://cltc.berkeley.edu/wp-content/uploads/2021/03/Smart_City_Cybersecurity.pdf"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": "Adversarial context likely to become widespread with cyberattacks over the next 10-20 years",
+        "timeframe": "Historical and ongoing"
+      },
+      "citations": [
+        "Trapenberg Frick et al. 2021"
+      ],
+      "mitigation": null,
+      "causalRole": "both",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "bodily-injury",
+            false
+          ],
+          [
+            "public-service-benefit-deterioration",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Trapenberg Frick et al. 2021",
+          "Trapenberg Frick, K., Mendonça Abreu, G., Malkin, N., Pan, A., & Post, A. E. (2021). The Cybersecurity Risks of Smart City Technologies. CLTC Berkeley.",
+          "https://cltc.berkeley.edu/wp-content/uploads/2021/03/Smart_City_Cybersecurity.pdf"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Nation state hackers use ChatGPT to improve cyberattacks",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/nation-state-hackers-use-chatgpt-to-improve-cyberattacks"
+        ]
+      ]
+    },
+    {
+      "id": "institutional-trust-loss",
+      "category": "political-economic",
+      "label": "Institutional Trust Loss",
+      "definition": "Erosion of trust in public institutions and weakened checks and balances due to mis/disinformation, influence operations, overdependence on technology, etc",
+      "originalExample": [
+        "Malaysia AI court sentencing system accused of being inaccurate, unfair"
+      ],
+      "urbanTechVersion": [
+        "If city data is hacked, algorithms are discovered to be flawed, and other incompetencies/ethical issues are discovered does trust in local government erode? (Dan Hill 2013)",
+        "Fast upgrade cycles force cities into perpetual pilot programs, raising cost & planning instability. Does techno-obsolescence weaken public understanding and trust of urban technologies?"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "#BlockSidewalk, a grassroots group to resist Google Sidewalk Labs' presence in Toronto, successfully has the organization removed from Quayside",
+          "source": "Wang 2021",
+          "url": "https://www.researchgate.net/publication/359069514"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "High",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Widespread within 5-10 years; risk scales with extent of local reliance on these technologies"
+      },
+      "citations": [
+        "Dan Hill 2013",
+        "Wang 2021"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "within-10",
+      "related": {
+        "feeds": [],
+        "fedBy": [
+          [
+            "public-service-benefit-deterioration",
+            false
+          ],
+          [
+            "monopolization",
+            false
+          ]
+        ],
+        "overlaps": [
+          [
+            "erosion-civil-political-freedoms",
+            false
+          ]
+        ]
+      },
+      "refs": [
+        [
+          "Dan Hill 2013",
+          "Hill, D. (2013). On the smart city; or, a 'manifesto' for smart citizens instead. Medium.",
+          "https://medium.com/butwhatwasthequestion/on-the-smart-city-or-a-manifesto-for-smart-citizens-instead-7e0c6425f909"
+        ],
+        [
+          "Wang 2021",
+          "Wang, J. (2021). Why Did Sidewalk Labs's Quayside Project Fail? ResearchGate.",
+          "https://www.researchgate.net/publication/359069514"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Malaysia AI court sentencing system accused of being inaccurate, unfair",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/malaysia-ai-court-sentencing"
+        ]
+      ]
+    },
+    {
+      "id": "value-lock-in",
+      "category": "political-economic",
+      "label": "Value Lock-In",
+      "definition": "The entrenchment of a group or power's ideological beliefs in such a way that crowds out space for alternative values. When a technology embeds one group's norms so deeply into rules, data-models, or infrastructure that alternative values can no longer gain traction.",
+      "originalExample": [
+        "Facebook helped incite violence against Muslims in Sri Lanka"
+      ],
+      "urbanTechVersion": [
+        "AI's high fidelity means that those values embedded within its data, system, etc. are much more likely to persist across hardware changes (MacAskill 2022). For urban AI, this has both local and global implications.",
+        "Local: Value lock-in often comes hand-in-hand with democratic erosion, which encompasses harms such as Autonomy / Agency Loss (Krivý 2016).",
+        "Global: Urban AI is a form of soft power for societies to model 'progress' for other societies and sell their ideologically-embedded technology. Downstream effects particularly include Cultural Dispossession / Homogenization. (Beroche et al. 2023)"
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "US Smart City ideology vs. China Safe City ideology",
+          "source": "Beroche et al. 2023",
+          "url": "https://urbanai.fr/wp-content/uploads/2023/03/Geopolitics-of-Smart-Cities.pdf"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Medium/High",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Likely to be widespread within 10-20 years"
+      },
+      "citations": [
+        "MacAskill 2022",
+        "Krivy 2016",
+        "Beroche et al. 2023"
+      ],
+      "mitigation": null,
+      "causalRole": "mechanism",
+      "timing": "beyond-10",
+      "related": {
+        "feeds": [
+          [
+            "autonomy-agency-loss",
+            false
+          ],
+          [
+            "cultural-dispossession-homogenization",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "MacAskill 2022",
+          "MacAskill, W. (2022). What We Owe the Future.",
+          "https://cepcuyo.com/wp-content/uploads/2022/10/What-We-Owe-the-Future-William-MacAskill-1.pdf"
+        ],
+        [
+          "Krivy 2016",
+          "Krivý, M. (2016). Towards a critique of cybernetic urbanism: The smart city and the society of control. Planning Theory.",
+          "https://journals.sagepub.com/doi/abs/10.1177/1473095216645631"
+        ],
+        [
+          "Beroche et al. 2023",
+          "Beroche, H., Chubinidze, A., & Goelzer, L. (2023). Geopolitics of Smart Cities: Expression of soft power and new order. Urban AI.",
+          "https://urbanai.fr/wp-content/uploads/2023/03/Geopolitics-of-Smart-Cities.pdf"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "Facebook helped incite violence against Muslims in Sri Lanka",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/facebook-helped-incite-violence-against-muslims-in-sri-lanka"
+        ]
+      ]
+    },
+    {
+      "id": "environmental-damage-resource-depletion",
+      "category": "environmental",
+      "label": "Environmental Damage & Resource Depletion",
+      "definition": "Adverse alteration of ecosystems, depletion of natural resources, or creation of new pollution pathways that threaten public health or physical assets",
+      "originalExample": [
+        "xAI accused of worsening Memphis smog"
+      ],
+      "urbanTechVersion": [
+        "As urban tech becomes pervasive, baseline AI environmental costs scale proportionally. This will amplify carbon emissions, e-waste, energy load, water draw and pollutant output. (Galceran-Vercher & Rodríguez-Perez 2024)",
+        "Incidental harms may also arise, particularly from automated or semi-automated eco-management tools malfunctioning or being miscalibrated."
+      ],
+      "examples": [
+        {
+          "label": "Example",
+          "text": "Dubai drone cloud seeding raises flooding, biodiversity, weaponization concerns",
+          "source": "AIAAIC 2022",
+          "url": "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/dubai-drone-weather-engineering"
+        }
+      ],
+      "futureContext": {
+        "likelihood": "Certain",
+        "magnitude": null,
+        "notes": null,
+        "timeframe": "Historical and ongoing, likely to worsen over next 5 years"
+      },
+      "citations": [
+        "Galceran-Vercher & Rodriguez-Perez 2024",
+        "AIAAIC 2022"
+      ],
+      "mitigation": null,
+      "causalRole": "outcome",
+      "timing": "present",
+      "related": {
+        "feeds": [
+          [
+            "bodily-injury",
+            false
+          ]
+        ],
+        "fedBy": [],
+        "overlaps": []
+      },
+      "refs": [
+        [
+          "Galceran-Vercher & Rodriguez-Perez 2024",
+          "Galceran-Vercher, M., & Rodríguez-Pérez, A. (2024). The Dark Side of Urban Artificial Intelligence. CIDOB.",
+          "https://www.cidob.org/sites/default/files/2024-07/55_CIDOB%20BRIEFINGS_ANG.pdf"
+        ],
+        [
+          "AIAAIC 2022",
+          "AIAAIC Repository. AI, algorithmic and automation incidents.",
+          "https://www.aiaaic.org/aiaaic-repository"
+        ]
+      ],
+      "originalExampleLinked": [
+        [
+          "xAI accused of worsening Memphis smog",
+          "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/xai-accused-of-worsening-memphis-smog"
+        ]
+      ]
+    }
+  ],
+  "implicitRelationships": {
+    "note": "None of these are encoded in the table or the diagram. They are stated in prose, either inside table cells or in the conclusion. Extracted here as a candidate edge list, not yet part of the schema.",
+    "edges": [
+      {
+        "from": "value-lock-in",
+        "to": "autonomy-agency-loss",
+        "type": "encompasses",
+        "evidence": "Value Lock-In cell, Local paragraph"
+      },
+      {
+        "from": "value-lock-in",
+        "to": "cultural-dispossession-homogenization",
+        "type": "downstream",
+        "evidence": "Value Lock-In cell, Global paragraph"
+      },
+      {
+        "from": "discrimination",
+        "to": "public-service-benefit-deterioration",
+        "type": "upstream",
+        "evidence": "Public Service cell, up-stream risks paragraph"
+      },
+      {
+        "from": "physical-digital-inaccessibility",
+        "to": "public-service-benefit-deterioration",
+        "type": "upstream",
+        "evidence": "Public Service cell, digital divides"
+      },
+      {
+        "from": "privacy-loss",
+        "to": "anxiety-isolation-dignity-loss",
+        "type": "downstream",
+        "evidence": "Privacy Loss cell, down-stream impacts"
+      },
+      {
+        "from": "privacy-loss",
+        "to": "autonomy-agency-loss",
+        "type": "downstream",
+        "evidence": "Privacy Loss cell, coercive behavioral nudging"
+      },
+      {
+        "from": "critical-infrastructure-damage",
+        "to": "bodily-injury",
+        "type": "cascade",
+        "evidence": "Critical Infrastructure cell, ambulance delays leading to fatalities"
+      },
+      {
+        "from": "autonomy-agency-loss",
+        "to": "erosion-civil-political-freedoms",
+        "type": "overlaps",
+        "evidence": "Conclusion, stated category overlap"
+      },
+      {
+        "from": "anxiety-isolation-dignity-loss",
+        "to": "anxiety-isolation-dignity-loss",
+        "type": "self-reinforcing",
+        "evidence": "Psychological cell, outcomes reinforce one another over time"
+      },
+      {
+        "from": "environmental-damage-resource-depletion",
+        "to": "bodily-injury",
+        "type": "feeds",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      },
+      {
+        "from": "critical-infrastructure-damage",
+        "to": "public-service-benefit-deterioration",
+        "type": "feeds",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      },
+      {
+        "from": "public-service-benefit-deterioration",
+        "to": "institutional-trust-loss",
+        "type": "feeds",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      },
+      {
+        "from": "monopolization",
+        "to": "institutional-trust-loss",
+        "type": "feeds",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      },
+      {
+        "from": "discrimination",
+        "to": "physical-digital-inaccessibility",
+        "type": "feeds",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      },
+      {
+        "from": "job-loss",
+        "to": "anxiety-isolation-dignity-loss",
+        "type": "feeds",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      },
+      {
+        "from": "erosion-civil-political-freedoms",
+        "to": "institutional-trust-loss",
+        "type": "overlaps",
+        "evidence": "Approved addition. Grounded in the definitions of both rows rather than stated directly in the source essay."
+      }
+    ]
+  },
+  "openSchemaIssues": [
+    "Field is labeled Eminence throughout the source. Contexts describe timing, so the intended word is almost certainly Imminence. Renamed in this extraction.",
+    "Magnitude appears on 1 of 15 rows. Either populate all 15 or drop the field.",
+    "Likelihood uses four value shapes: Certain, High, Medium/High, and one compound sentence. Not sortable as-is.",
+    "Imminence is free prose on all 15 rows. Needs a derived status plus horizon to become a filter facet.",
+    "Institutional Trust Loss has no time horizon.",
+    "originalExample must be an array. One row has two.",
+    "No explicit link from each row back to its parent AIAAIC harm, even though the methodology was category-by-category derivation from AIAAIC.",
+    "Mitigation column is named in the conclusion upgrade path but does not exist. Slot included here as null.",
+    "Spelling is mixed British and American within the same document."
+  ],
+  "references": [
+    [
+      "AIAAIC 2022",
+      "AIAAIC Repository. AI, algorithmic and automation incidents.",
+      "https://www.aiaaic.org/aiaaic-repository"
+    ],
+    [
+      "AIAAIC 2023",
+      "AIAAIC Repository. AI, algorithmic and automation incidents.",
+      "https://www.aiaaic.org/aiaaic-repository"
+    ],
+    [
+      "AIAAIC 2024",
+      "AIAAIC Repository. AI, algorithmic and automation incidents.",
+      "https://www.aiaaic.org/aiaaic-repository"
+    ],
+    [
+      "AIAAIC 2025",
+      "AIAAIC. AI, algorithmic and automation harms taxonomy.",
+      "https://www.aiaaic.org/projects/ai-algorithmic-risks-harms-taxonomy"
+    ],
+    [
+      "Ajuntament Barcelona 2021",
+      "Ajuntament de Barcelona (2021). Mesura de Govern de l'estratègia municipal d'algoritmes i dades per a l'impuls ètic de la intel·ligència artificial.",
+      "https://ajuntament.barcelona.cat/premsa/wp-content/uploads/2021/04/Mesura-de-Govern-Intel-ligencia-artificial_cat-v2.47-ca-ES_.pdf"
+    ],
+    [
+      "amNewYork 2026",
+      "amNewYork (2026). The MTA still accepts MetroCards in the OMNY era.",
+      "https://www.amny.com/news/mta-still-accepts-metrocards-omny-coin/"
+    ],
+    [
+      "APA 2025",
+      "American Planning Association and Lincoln Institute of Land Policy (2025). 2025 APA Trend Report for Planners.",
+      "https://planning-org-uploaded-media.s3.amazonaws.com/publication/download_pdf/2025-Trend-Report-for-Planners-r1.pdf"
+    ],
+    [
+      "Beroche et al. 2023",
+      "Beroche, H., Chubinidze, A., & Goelzer, L. (2023). Geopolitics of Smart Cities: Expression of soft power and new order. Urban AI.",
+      "https://urbanai.fr/wp-content/uploads/2023/03/Geopolitics-of-Smart-Cities.pdf"
+    ],
+    [
+      "Caragliu & Del Bo 2023",
+      "Caragliu, A., & Del Bo, C. F. (2023). Smart cities and the urban digital divide. npj Urban Sustainability.",
+      "https://www.nature.com/articles/s42949-023-00117-w"
+    ],
+    [
+      "Cui et al. 2022",
+      "Cui, D., Cunin, M., & Maldonado-Gil, G. (2022). Designing urban technologies. Urban AI.",
+      "https://medium.com/urban-ai/designing-urban-technologies-60ec63bff0cc"
+    ],
+    [
+      "Dan Hill 2013",
+      "Hill, D. (2013). On the smart city; or, a 'manifesto' for smart citizens instead. Medium.",
+      "https://medium.com/butwhatwasthequestion/on-the-smart-city-or-a-manifesto-for-smart-citizens-instead-7e0c6425f909"
+    ],
+    [
+      "FTSG 2025",
+      "Future Today Strategy Group (2025). 2025 Tech Trends Report, 18th Edition.",
+      "https://ftsg.com/wp-content/uploads/2025/03/FTSG_2025_TR_FINAL_LINKED.pdf"
+    ],
+    [
+      "Galceran-Vercher & Rodriguez-Perez 2024",
+      "Galceran-Vercher, M., & Rodríguez-Pérez, A. (2024). The Dark Side of Urban Artificial Intelligence. CIDOB.",
+      "https://www.cidob.org/sites/default/files/2024-07/55_CIDOB%20BRIEFINGS_ANG.pdf"
+    ],
+    [
+      "Garbe & Maerz 2026",
+      "Garbe, L., & Maerz, S. F. (2026). The rise of authoritarian informationalism: Escalating surveillance, manipulation, and control. Democratization, 33(1), 1–18.",
+      "https://doi.org/10.1080/13510347.2025.2579105"
+    ],
+    [
+      "Graham & Marvin 2001",
+      "Graham, S., & Marvin, S. (2001). Splintering Urbanism: Networked infrastructures, technological mobilities and the urban condition. Routledge.",
+      "http://ndl.ethernet.edu.et/bitstream/123456789/25703/1/44.pdf"
+    ],
+    [
+      "Krivy 2016",
+      "Krivý, M. (2016). Towards a critique of cybernetic urbanism: The smart city and the society of control. Planning Theory.",
+      "https://journals.sagepub.com/doi/abs/10.1177/1473095216645631"
+    ],
+    [
+      "Lefebvre 1968",
+      "Lefebvre, H. (1968). The Right to the City. The Anarchist Library.",
+      "https://theanarchistlibrary.org/library/henri-lefebvre-right-to-the-city"
+    ],
+    [
+      "Leszczynski 2019",
+      "Leszczynski, A. (2019). Glitchy vignettes of platform urbanism. Environment and Planning D.",
+      "https://journals.sagepub.com/doi/abs/10.1177/0263775819878721"
+    ],
+    [
+      "MacAskill 2022",
+      "MacAskill, W. (2022). What We Owe the Future.",
+      "https://cepcuyo.com/wp-content/uploads/2022/10/What-We-Owe-the-Future-William-MacAskill-1.pdf"
+    ],
+    [
+      "Nelson & Beroche 2023",
+      "Nelson, R., & Beroche, H. (2023). Generative AI for Urban Governance. Urban AI.",
+      "https://urbanai.fr/wp-content/uploads/2023/10/Generative-AI-Report.pdf"
+    ],
+    [
+      "Ng & Lin 2024",
+      "Ng, Y.-L., & Lin, Z. (2024). Between Technological Utopia and Dystopia: Online Expression of Compulsory Use of Surveillance Technology.",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11096232/"
+    ],
+    [
+      "NY1 2026",
+      "NY1 (2026, July 29). OMNY complaints mount as some riders fail to get fare cap, transfers.",
+      "https://ny1.com/nyc/all-boroughs/news/2026/07/29/omny-complaints-mount-as-some-riders-fail-to-get-fare-cap--transfers"
+    ],
+    [
+      "Ouwerkerk 2018",
+      "Ouwerkerk, R. (2018). Smart City Platform Interoperability and Vendor Lock-In. Rotterdam School of Management.",
+      "https://www.rsm.nl/fileadmin/Faculty-Research/Centres/ECFEB/2018_thesis_Ouwerkerk_Smart_City_Platform_Interoperability_and_Vendor_Lock-in.pdf"
+    ],
+    [
+      "Trapenberg Frick et al. 2021",
+      "Trapenberg Frick, K., Mendonça Abreu, G., Malkin, N., Pan, A., & Post, A. E. (2021). The Cybersecurity Risks of Smart City Technologies. CLTC Berkeley.",
+      "https://cltc.berkeley.edu/wp-content/uploads/2021/03/Smart_City_Cybersecurity.pdf"
+    ],
+    [
+      "Wang 2021",
+      "Wang, J. (2021). Why Did Sidewalk Labs's Quayside Project Fail? ResearchGate.",
+      "https://www.researchgate.net/publication/359069514"
+    ],
+    [
+      "Yigitcanlar et al. 2019",
+      "Yigitcanlar, T., Wilson, M., & Kamruzzaman, M. (2019). Disruptive Impacts of Automated Driving Systems on the Built Environment and Land Use. Journal of Open Innovation.",
+      "https://www.sciencedirect.com/science/article/pii/S2199853122004048"
+    ],
+    [
+      "Zwick & Spicer 2019",
+      "Zwick, A., Spicer, Z., & Bates, L. K. (2019). Blight or Remedy: Understanding Ridehailing's Role in the Precarious Gig Economy. Planning Theory & Practice.",
+      "https://www.tandfonline.com/doi/full/10.1080/14649357.2019.1629197"
+    ]
+  ],
+  "parkedDraftImpact": {
+    "note": "Draft impact ratings removed from the site on Dec 18, 2026 at Spencer's request, so they do not anchor expert ratings at a future workshop. Kept here to revisit. DRAFT field, not in the source essay. Scale: severity of the consequence for those affected and how reversible it is, not how many people are affected. Where a harm is tagged as a mechanism, its direct impact is scored lower to avoid double-counting damage realised through the outcomes it causes.",
+    "ratings": {
+      "autonomy-agency-loss": "Medium",
+      "bodily-injury": "High",
+      "anxiety-isolation-dignity-loss": "Medium",
+      "monopolization": "Low",
+      "public-service-benefit-deterioration": "High",
+      "physical-digital-inaccessibility": "Medium",
+      "discrimination": "High",
+      "erosion-civil-political-freedoms": "High",
+      "privacy-loss": "Medium",
+      "cultural-dispossession-homogenization": "Medium",
+      "job-loss": "Medium",
+      "critical-infrastructure-damage": "High",
+      "institutional-trust-loss": "Low",
+      "value-lock-in": "High",
+      "environmental-damage-resource-depletion": "High"
+    }
+  }
+}
