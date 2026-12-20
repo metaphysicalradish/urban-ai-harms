@@ -444,8 +444,8 @@
         },
         {
           "label": "Example #2",
-          "text": "OMNY replaces the MetroCard in New York. Card sales end and vending machines are removed, moving cash access off-station to third-party retail, while fare caps and transfers misfire",
-          "source": "amNewYork 2026; NY1 2026",
+          "text": "OMNY replaces the MetroCard in New York. Card sales end and vending machines are removed, moving cash access off-station to third-party retail, while fare caps and transfers misfire. Riders still can't see progress toward the weekly cap at the turnstile, and by fall 2026 the MTA was reviewing its fare policy",
+          "source": "amNewYork 2026; NY1 2026a; NY1 2026b",
           "url": "https://www.amny.com/news/mta-still-accepts-metrocards-omny-coin/"
         }
       ],
@@ -459,7 +459,8 @@
         "Beroche et al. 2023",
         "Caragliu & Del Bo 2023",
         "amNewYork 2026",
-        "NY1 2026"
+        "NY1 2026a",
+        "NY1 2026b"
       ],
       "mitigation": null,
       "causalRole": "mechanism",
@@ -492,13 +493,18 @@
         ],
         [
           "amNewYork 2026",
-          "amNewYork (2026). The MTA still accepts MetroCards in the OMNY era.",
+          "amNewYork (2026, July 17). The MTA still accepts MetroCards in the OMNY era.",
           "https://www.amny.com/news/mta-still-accepts-metrocards-omny-coin/"
         ],
         [
-          "NY1 2026",
-          "NY1 (2026, July 29). OMNY complaints mount as some riders fail to get fare cap, transfers.",
+          "NY1 2026a",
+          "NY1 (2026a, July 29). OMNY complaints mount as some riders fail to get fare cap, transfers.",
           "https://ny1.com/nyc/all-boroughs/news/2026/07/29/omny-complaints-mount-as-some-riders-fail-to-get-fare-cap--transfers"
+        ],
+        [
+          "NY1 2026b",
+          "NY1 (2026b, September 29). MTA considers other ways of providing discounts using OMNY.",
+          "https://ny1.com/nyc/all-boroughs/news/2026/09/29/mta-considers-changes-to-omny-to-offer-different-discounts"
         ]
       ],
       "originalExampleLinked": [
@@ -1259,7 +1265,7 @@
     ],
     [
       "amNewYork 2026",
-      "amNewYork (2026). The MTA still accepts MetroCards in the OMNY era.",
+      "amNewYork (2026, July 17). The MTA still accepts MetroCards in the OMNY era.",
       "https://www.amny.com/news/mta-still-accepts-metrocards-omny-coin/"
     ],
     [
@@ -1338,9 +1344,14 @@
       "https://pmc.ncbi.nlm.nih.gov/articles/PMC11096232/"
     ],
     [
-      "NY1 2026",
-      "NY1 (2026, July 29). OMNY complaints mount as some riders fail to get fare cap, transfers.",
+      "NY1 2026a",
+      "NY1 (2026a, July 29). OMNY complaints mount as some riders fail to get fare cap, transfers.",
       "https://ny1.com/nyc/all-boroughs/news/2026/07/29/omny-complaints-mount-as-some-riders-fail-to-get-fare-cap--transfers"
+    ],
+    [
+      "NY1 2026b",
+      "NY1 (2026b, September 29). MTA considers other ways of providing discounts using OMNY.",
+      "https://ny1.com/nyc/all-boroughs/news/2026/09/29/mta-considers-changes-to-omny-to-offer-different-discounts"
     ],
     [
       "Ouwerkerk 2018",

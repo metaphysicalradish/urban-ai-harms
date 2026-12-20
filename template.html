@@ -551,10 +551,11 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
 
 /* ---- reader ratings: author's ratings shown by default, submit to a Google Form, shareable via ?r= ---- */
 (function(){
-  /* Google Form wiring. action = the form's .../formResponse URL; the rest are its entry.NNN ids.
-     While action is empty, Submit opens an email instead, so nothing is lost. */
-  const FORM={action:'', ratings:'', notes:'', name:'', harm:'', why:'', meta:''};
-  const MAIL='ames.spencer@columbia.edu';
+  /* Google Form "Urban AI Harms Responses". Answers are posted in the background to its
+     formResponse URL; each key maps to one question's entry id. The reader never leaves the page. */
+  const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSfpbxHwDOI6YydkwiYwdrx4XtAIwmCcq9R9rObkgtRYpQsIrw/formResponse',
+    ratings:'entry.639421816', notes:'entry.1046348743', harm:'entry.33299702', why:'entry.557511851',
+    name:'entry.1865641073', meta:'entry.1523180019'};
   const SC={
     l:[['','—'],['low','Low'],['medium','Medium'],['high','High'],['certain','Certain']],
     t:[['','—'],['present',TIMING.present],['within-10',TIMING['within-10']],['beyond-10',TIMING['beyond-10']]],
@@ -621,14 +622,14 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
     await fetch(FORM.action,{method:'POST',mode:'no-cors',body});
   }
   const meta=extra=>['v'+DATA.meta.version,extra].filter(Boolean).join('; ');
-  function mail(subject,text){location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);}
 
   $('rsubmit').onclick=async()=>{
     const b=$('rsubmit'), st=$('rstat'); if(!any()) return;
-    const f={ratings:enc(mine),notes:$('rnotes').value.trim(),name:$('rname').value.trim(),
+    const readable=ORDER.filter(h=>{const m=mine[h.id];return m.l||m.t||m.i;})
+      .map(h=>`${h.label}: ${['l','t','i'].map(k=>label(k,mine[h.id][k])).join(' / ')}`).join('; ');
+    const f={ratings:enc(mine)+' | '+readable,notes:$('rnotes').value.trim(),name:$('rname').value.trim(),
       meta:meta(`author shown at first rating: ${authorAtFirst===null?'n/a':authorAtFirst?'yes':'no'}; from shared link: ${shared?'yes':'no'}`)};
     b.disabled=true;
-    if(!FORM.action){mail('Urban AI harms ratings',[link(),f.notes,f.name].filter(Boolean).join('\n\n')); b.disabled=false; return;}
     try{await post(f); b.dataset.sent='1'; b.textContent='Submitted'; st.textContent='Thank you. Your ratings were submitted.';}
     catch(e){b.disabled=false; st.textContent='That did not go through. Check your connection and try again.';}
   };
@@ -636,7 +637,6 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
     const st=$('pstat'), harm=$('pharm').value.trim(), why=$('pwhy').value.trim(), name=$('pname').value.trim();
     if(!harm){st.textContent='Add a name for the harm first.'; $('pharm').focus(); return;}
     const b=$('psubmit'); b.disabled=true;
-    if(!FORM.action){mail('Proposed urban AI harm',[harm,why,name].filter(Boolean).join('\n\n')); b.disabled=false; return;}
     try{await post({harm,why,name,meta:meta('proposal')}); st.textContent='Thank you. Your proposal was submitted.';
       $('pharm').value=''; $('pwhy').value='';}
     catch(e){st.textContent='That did not go through. Check your connection and try again.';}
