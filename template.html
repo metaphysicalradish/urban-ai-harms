@@ -12,6 +12,7 @@
 :root{
   --paper:#E7EAE6; --card:#F5F7F3; --ink:#19211E; --soft:#5C6560;
   --rule:#C0C7BD; --hair:#D6DBD3;
+  --h-g:#7F9D6F; --h-y:#D4AE45; --h-o:#D5823F; --h-r:#B4432F;
   --c-autonomy:#6A4BAD; --c-physical:#C4392B; --c-psychological:#B23179;
   --c-financial-business:#8A6B0D; --c-human-rights-civil-liberties:#1F62B0;
   --c-societal-cultural:#0C6B62; --c-political-economic:#9E5410; --c-environmental:#3E6E21;
@@ -61,7 +62,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 
 /* tree */
 .treesec{position:relative}
-.treebody{padding:var(--s6) 0 var(--s5)}
+.treebody{padding-top:var(--s6);padding-bottom:var(--s5)}
 .pstem{height:var(--s4);position:relative}
 .pstem[hidden]{display:none}
 .pstem::before{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:repeating-linear-gradient(to bottom,var(--rule) 0 4px,transparent 4px 8px)}
@@ -140,22 +141,33 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 .coda-b{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.8vw,1.8rem);line-height:1.25;letter-spacing:-.018em;max-width:28ch;margin:var(--s4) 0 0}
 .rate{padding-top:var(--s7);padding-bottom:var(--s6);border-top:1px solid var(--rule)}
 .rate h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 var(--s4)}
-.rhead,.rrow{display:grid;grid-template-columns:1fr;gap:var(--s1) var(--s2);align-items:center}
-.rhead{display:none;font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft);padding-bottom:var(--s1);border-bottom:1px solid var(--rule)}
-.rrow{padding:var(--s2) 0;border-bottom:1px solid var(--hair)}
-.rname{font-size:1.03rem;line-height:1.3;padding-left:var(--s2);border-left:3px solid var(--accent)}
-.rsel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
-.rsel label{display:flex;flex-direction:column;gap:2px;font-family:var(--mono);font-size:.5625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-.rsel select{font-family:var(--mono);font-size:.75rem;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.4rem .35rem;width:100%;min-width:0}
-.rsel select:focus{outline:none;border-color:var(--ink)}
-.rsel select.set{border-color:var(--ink)}
-.rnote{grid-column:1/-1;font-family:var(--mono);font-size:.6875rem;letter-spacing:.03em;color:var(--soft);line-height:1.6}
-.rnote b{font-weight:500;color:var(--ink)}
+.rhead,.rrow{display:grid;grid-template-columns:1fr;gap:var(--s1) var(--s3);align-items:start}
+.rhead{align-items:end;position:sticky;top:0;z-index:20;background:var(--paper);padding:var(--s2) 0 var(--s1);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.1em;color:var(--soft)}
+.rhead .hh{display:none}
+.hs,.rsel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
+.hs b{display:block;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.12em}
+.hs i{display:flex;justify-content:space-between;font-style:normal;letter-spacing:.02em;margin-top:2px}
+.rrow{padding:var(--s2) 0 var(--s1);border-bottom:1px solid var(--hair)}
+.rname{font-size:1.03rem;line-height:1.3;padding-left:var(--s2);border-left:3px solid var(--accent);margin-top:.2rem}
+.mcell{min-width:0}
+.meter{display:flex;gap:3px}
+.sq{flex:1;height:1.7rem;min-width:0;padding:0;border:1px solid var(--rule);border-radius:2px;background:var(--card);cursor:pointer;position:relative;transition:background-color .12s var(--ease)}
+.sq:hover{border-color:var(--ink)}
+.sq.on[data-heat="g"]{background:var(--h-g);border-color:var(--h-g)}
+.sq.on[data-heat="y"]{background:var(--h-y);border-color:var(--h-y)}
+.sq.on[data-heat="o"]{background:var(--h-o);border-color:var(--h-o)}
+.sq.on[data-heat="r"]{background:var(--h-r);border-color:var(--h-r)}
+.sq.au::before{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--ink)}
+.sq.on.au::before{background:var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
+.sq.sh::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-4px;border:4px solid transparent;border-bottom:5px solid var(--ink);border-top:0}
+.sq:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mval{display:block;min-height:1rem;font-family:var(--mono);font-size:.6875rem;color:var(--ink);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ring{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin-right:.5rem;vertical-align:1px}
+#rmine[aria-pressed="false"] .ring{background:var(--rule)}
+.dot{display:inline-block;border:4px solid transparent;border-bottom:5px solid var(--ink);border-top:0;margin-right:.45rem;vertical-align:2px}
 @media(min-width:48rem){
-  .rhead{display:grid}
-  .rhead,.rrow{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr)}
-  .rsel label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .rhead .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1)}
+  .rhead .hh{display:block}
+  .rhead,.rrow{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr)}
 }
 .rbar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
 .rform{display:grid;gap:var(--s3);max-width:38rem;margin-top:var(--s5)}
@@ -192,7 +204,7 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 
 /* ack + refs */
 .meth{padding-top:var(--s5);padding-bottom:var(--s5);border-top:1px solid var(--rule)}
-.ack{padding-top:var(--s8);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
+.ack{padding-top:var(--s6);padding-bottom:var(--s6);border-top:1px solid var(--hair)}
 .cite{padding-top:var(--s5);padding-bottom:var(--s5);border-top:1px solid var(--hair)}
 .cite h2{margin:0 0 var(--s5)}
 .citeblock{font-family:var(--mono);font-size:.75rem;line-height:1.8;background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:var(--s3);color:var(--soft);max-width:44ch}
@@ -286,11 +298,12 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
 
 <section class="rate wrap" id="rate">
   <h2>Rate the harms</h2>
-  <div class="rhead" aria-hidden="true"><span>Harm</span><span class="hs"><span>Likelihood</span><span>Timeframe</span><span>Impact</span></span></div>
+  <div class="rhead" aria-hidden="true"><span class="hh">Harm</span><span class="hs"><span><b>Likelihood</b><i><span>low</span><span>certain</span></i></span><span><b>Timeframe</b><i><span>later</span><span>now</span></i></span><span><b>Impact</b><i><span>low</span><span>high</span></i></span></span></div>
   <div id="rrows"></div>
   <div class="rbar">
     <span class="tally" id="rcount"></span>
-    <button class="x" id="rmine" aria-pressed="true">Hide author's ratings</button>
+    <button class="x" id="rmine" aria-pressed="true"><span class="ring" aria-hidden="true"></span>Hide author's ratings</button>
+    <span class="tally" id="rshared" hidden><span class="dot" aria-hidden="true"></span>Shared ratings</span>
   </div>
   <div class="rform">
     <label class="fld"><span>Notes on your ratings (optional)</span><textarea id="rnotes" rows="3" maxlength="2000"></textarea></label>
@@ -467,9 +480,10 @@ function show(id,scroll,quiet){
       </div>
       <div>
         ${rel.length?`<div class="sec"><h3 class="sec-h">Connected harms</h3><dl class="pairs">${rel.map(([k,v])=>`<dt>${k}</dt><dd class="jump">${jumps(v)}</dd>`).join('')}</dl></div>`:''}
-        <div class="sec"><h3 class="sec-h">Likelihood and timeframe</h3><dl class="pairs">
+        <div class="sec"><h3 class="sec-h">Likelihood, timeframe and impact</h3><dl class="pairs">
           <dt>Likelihood</dt><dd>${esc(fc.likelihood)}</dd>
           <dt>Timeframe</dt><dd>${esc(fc.timeframe)}</dd>
+          ${h.authorRating&&h.authorRating.impact?`<dt>Impact</dt><dd>${esc(h.authorRating.impact[0].toUpperCase()+h.authorRating.impact.slice(1))}</dd>`:''}
           ${fc.magnitude?`<dt>Magnitude</dt><dd>${esc(fc.magnitude)}</dd>`:''}
           ${fc.notes?`<dt>Note</dt><dd>${esc(fc.notes)}</dd>`:''}</dl></div>
         <div class="sec"><h3 class="sec-h">Category definition</h3><p style="color:var(--soft)">${esc(c.definition)}</p></div>
@@ -549,37 +563,46 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
 })();
 
 
-/* ---- reader ratings: author's ratings shown by default, submit to a Google Form, shareable via ?r= ---- */
+/* ---- reader ratings: meters on shared scales, author's ratings marked on the same scales,
+        submit to a Google Form, shareable via ?r= ---- */
 (function(){
   /* Google Form "Urban AI Harms Responses". Answers are posted in the background to its
      formResponse URL; each key maps to one question's entry id. The reader never leaves the page. */
   const FORM={action:'https://docs.google.com/forms/d/e/1FAIpQLSfpbxHwDOI6YydkwiYwdrx4XtAIwmCcq9R9rObkgtRYpQsIrw/formResponse',
     ratings:'entry.639421816', notes:'entry.1046348743', harm:'entry.33299702', why:'entry.557511851',
     name:'entry.1865641073', meta:'entry.1523180019'};
-  const SC={
-    l:[['','—'],['low','Low'],['medium','Medium'],['high','High'],['certain','Certain']],
-    t:[['','—'],['present',TIMING.present],['within-10',TIMING['within-10']],['beyond-10',TIMING['beyond-10']]],
-    i:[['','—'],['low','Low'],['medium','Medium'],['high','High']]};
+  /* Stored values (kept stable so shared links keep working):
+     l 1 low 2 medium 3 high 4 certain · t 1 already present 2 within 10 years 3 beyond 10 years · i 1 low 2 medium 3 high */
+  const WORD={l:['—','Low','Medium','High','Certain'],t:['—',TIMING.present,TIMING['within-10'],TIMING['beyond-10']],i:['—','Low','Medium','High']};
+  /* Left-to-right order on screen runs from milder to more severe */
+  const SHOW={l:[1,2,3,4],t:[3,2,1],i:[1,2,3]};
+  const HEAT={l:['','g','y','o','r'],t:['','r','o','y'],i:['','g','y','r']};
   const EMO={l:['⬜','🟩','🟨','🟧','🟥'],t:['⬜','🟥','🟧','🟨'],i:['⬜','🟩','🟨','🟥']};
   const NAMES={l:'Likelihood',t:'Timeframe',i:'Impact'};
   const ORDER=DATA.categories.flatMap(c=>R.filter(h=>h.category===c.id));
   const KEY='uah-ratings-v1';
+  const AL={low:1,medium:2,high:3,certain:4}, AT={present:1,'within-10':2,'beyond-10':3}, AI={low:1,medium:2,high:3};
+  const author=h=>({l:AL[(h.authorRating||{}).likelihood]||0, t:AT[h.timing]||0, i:AI[(h.authorRating||{}).impact]||0});
   const blank=()=>Object.fromEntries(ORDER.map(h=>[h.id,{l:0,t:0,i:0}]));
   const enc=r=>'1'+ORDER.map(h=>''+r[h.id].l+r[h.id].t+r[h.id].i).join('');
   const dec=s=>{ if(!s||s[0]!=='1'||s.length!==1+ORDER.length*3||/[^0-9]/.test(s)) return null;
     const r=blank(); ORDER.forEach((h,k)=>{const [l,t,i]=s.substr(1+k*3,3).split('').map(Number);
-      r[h.id]={l:l<SC.l.length?l:0,t:t<SC.t.length?t:0,i:i<SC.i.length?i:0};}); return r; };
+      r[h.id]={l:l<WORD.l.length?l:0,t:t<WORD.t.length?t:0,i:i<WORD.i.length?i:0};}); return r; };
   let shared=null; try{shared=dec(new URLSearchParams(location.search).get('r'));}catch(e){}
+  if(shared&&!Object.values(shared).some(m=>m.l||m.t||m.i)) shared=null;
   let mine=blank(); try{const s=dec(localStorage.getItem(KEY)); if(s) mine=s;}catch(e){}
   let showAuthor=true, authorAtFirst=null;
+  try{if(new URLSearchParams(location.search).has('blind')) showAuthor=false;}catch(e){}
   const $=id=>document.getElementById(id);
-  const label=(k,v)=>SC[k][v][1];
   const any=()=>Object.values(mine).some(m=>m.l||m.t||m.i);
   const box=$('rrows');
+  if(shared) $('rshared').hidden=false;
+  if(!showAuthor){const mb0=$('rmine'); mb0.setAttribute('aria-pressed','false'); mb0.lastChild.textContent="Show author's ratings";}
   box.innerHTML=ORDER.map(h=>`<div class="rrow" data-id="${h.id}" style="--accent:var(--c-${h.category})">
     <div class="rname">${esc(h.label)}</div>
-    <div class="rsel">${['l','t','i'].map(k=>`<label><span>${NAMES[k]}</span><select data-k="${k}" aria-label="${NAMES[k]}: ${esc(h.label)}">${SC[k].map(([,txt],v)=>`<option value="${v}">${esc(txt)}</option>`).join('')}</select></label>`).join('')}</div>
-    <div class="rnote" hidden></div></div>`).join('');
+    <div class="rsel">${['l','t','i'].map(k=>`<div class="mcell"><div class="meter" role="radiogroup" data-k="${k}" aria-label="${NAMES[k]}: ${esc(h.label)}">${
+      SHOW[k].map(v=>`<button type="button" role="radio" class="sq" data-v="${v}" data-heat="${HEAT[k][v]}" aria-label="${esc(WORD[k][v])}" title="${esc(WORD[k][v])}"></button>`).join('')
+    }</div><span class="mval" aria-hidden="true"></span></div>`).join('')}</div></div>`).join('');
   const save=()=>{try{localStorage.setItem(KEY,enc(mine));}catch(e){}};
   const link=()=>location.origin+location.pathname+'?r='+enc(mine)+'#rate';
   function resultText(){
@@ -595,26 +618,41 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
   function paint(){
     let n=0;
     box.querySelectorAll('.rrow').forEach(row=>{
-      const id=row.dataset.id, h=BY[id], m=mine[id];
-      row.querySelectorAll('select').forEach(s=>{s.value=m[s.dataset.k]; s.classList.toggle('set',m[s.dataset.k]>0);});
+      const id=row.dataset.id, h=BY[id], m=mine[id], a=author(h), s=shared?shared[id]:null;
       if(m.l&&m.t&&m.i) n++;
-      const lines=[];
-      if(showAuthor) lines.push(`<b>Author's rating</b> ${esc(h.futureContext.likelihood)} · ${esc(TIMING[h.timing])}`);
-      if(shared&&(shared[id].l||shared[id].t||shared[id].i)){const s=shared[id]; lines.push(`<b>Shared</b> ${['l','t','i'].map(k=>esc(label(k,s[k]))).join(' · ')}`);}
-      const note=row.querySelector('.rnote'); note.innerHTML=lines.join('<br>'); note.hidden=!lines.length;
+      row.querySelectorAll('.meter').forEach(mt=>{
+        const k=mt.dataset.k, v=m[k], pos=SHOW[k].indexOf(v);
+        mt.querySelectorAll('.sq').forEach((b,i)=>{
+          const bv=+b.dataset.v;
+          b.classList.toggle('on',v>0&&i<=pos);
+          b.setAttribute('aria-checked',String(bv===v));
+          b.tabIndex=(v?bv===v:i===0)?0:-1;
+          b.classList.toggle('au',showAuthor&&a[k]===bv);
+          b.classList.toggle('sh',!!s&&s[k]===bv);
+        });
+        mt.nextElementSibling.textContent=v?WORD[k][v]:'';
+      });
     });
     $('rcount').textContent=`${n} of ${ORDER.length} rated`;
     $('rtext').disabled=!any();
     if(!$('rsubmit').dataset.sent) $('rsubmit').disabled=!any();
   }
   function fresh(){const b=$('rsubmit'); delete b.dataset.sent; b.textContent='Submit your ratings'; $('rstat').textContent='';}
-  box.addEventListener('change',e=>{const s=e.target.closest('select'); if(!s) return;
+  function set(id,k,v){
     if(authorAtFirst===null) authorAtFirst=showAuthor;
-    mine[s.closest('.rrow').dataset.id][s.dataset.k]=+s.value; save(); fresh(); paint();});
+    mine[id][k]=mine[id][k]===v?0:v; save(); fresh(); paint();
+  }
+  box.addEventListener('click',e=>{const b=e.target.closest('.sq'); if(!b) return;
+    set(b.closest('.rrow').dataset.id,b.closest('.meter').dataset.k,+b.dataset.v); b.focus();});
+  box.addEventListener('keydown',e=>{const b=e.target.closest('.sq'); if(!b) return;
+    const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(!d) return; e.preventDefault();
+    const sqs=[...b.parentNode.children], j=Math.max(0,Math.min(sqs.length-1,sqs.indexOf(b)+d)), t=sqs[j];
+    const id=b.closest('.rrow').dataset.id,k=b.closest('.meter').dataset.k;
+    mine[id][k]=0; set(id,k,+t.dataset.v); t.focus();});
   $('rnotes').addEventListener('input',fresh);
   const mb=$('rmine');
   mb.onclick=()=>{showAuthor=!showAuthor; mb.setAttribute('aria-pressed',String(showAuthor));
-    mb.textContent=showAuthor?"Hide author's ratings":"Show author's ratings"; paint();};
+    mb.lastChild.textContent=showAuthor?"Hide author's ratings":"Show author's ratings"; paint();};
 
   async function post(fields){
     const body=new URLSearchParams();
@@ -622,11 +660,10 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
     await fetch(FORM.action,{method:'POST',mode:'no-cors',body});
   }
   const meta=extra=>['v'+DATA.meta.version,extra].filter(Boolean).join('; ');
-
   $('rsubmit').onclick=async()=>{
     const b=$('rsubmit'), st=$('rstat'); if(!any()) return;
     const readable=ORDER.filter(h=>{const m=mine[h.id];return m.l||m.t||m.i;})
-      .map(h=>`${h.label}: ${['l','t','i'].map(k=>label(k,mine[h.id][k])).join(' / ')}`).join('; ');
+      .map(h=>`${h.label}: ${['l','t','i'].map(k=>WORD[k][mine[h.id][k]]).join(' / ')}`).join('; ');
     const f={ratings:enc(mine)+' | '+readable,notes:$('rnotes').value.trim(),name:$('rname').value.trim(),
       meta:meta(`author shown at first rating: ${authorAtFirst===null?'n/a':authorAtFirst?'yes':'no'}; from shared link: ${shared?'yes':'no'}`)};
     b.disabled=true;

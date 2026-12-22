@@ -11,7 +11,8 @@
     "extractionNote": "v0 faithful extraction. Source wording preserved verbatim, including British spellings and typos, so that normalization remains an explicit decision rather than a silent edit. Fields likelihood, magnitude, and imminence hold raw source strings.",
     "categoryCount": 8,
     "harmCount": 15,
-    "derivedFields": "causalRole, timing and related are derived, not in the source document. Edit them by hand here or in the HTML file. causalRole follows the conclusion's own up-stream / down-stream distinction. timing buckets the imminence prose. related is the bidirectional expansion of implicitRelationships.edges."
+    "derivedFields": "causalRole, timing and related are derived, not in the source document. Edit them by hand here or in the HTML file. causalRole follows the conclusion's own up-stream / down-stream distinction. timing buckets the imminence prose. related is the bidirectional expansion of implicitRelationships.edges.",
+    "authorRatingNote": "authorRating puts the author's likelihood and impact on the same scales readers use (low/medium/high/certain; low/medium/high). The prose readings in futureContext stay as written. Three likelihoods were mapped from nuanced readings (Bodily injury Medium/High -> high; Value Lock-In Medium/High -> medium; Cultural Dispossession 'High in some domains, medium in others' -> medium). Impact restores the Nov 2026 draft. DRAFT until Spencer approves (Dec 2026)."
   },
   "categories": [
     {
@@ -134,7 +135,11 @@
           "Automated HR system mysteriously fires software engineer",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/automated-hr-system-mysteriously-fires-software-engineer"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "medium"
+      }
     },
     {
       "id": "bodily-injury",
@@ -206,7 +211,11 @@
           "Cruise AV drags pedestrian across San Francisco street",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/cruise-av-injures-pedestrian-has-license-revoked"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "high",
+        "impact": "high"
+      }
     },
     {
       "id": "anxiety-isolation-dignity-loss",
@@ -266,7 +275,11 @@
           "Belgian man commits suicide after bot relationship",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/belgian-man-commits-suicide-after-bot-relationship"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "high",
+        "impact": "medium"
+      }
     },
     {
       "id": "monopolization",
@@ -334,7 +347,11 @@
           "Google fined for training Gemini on news content without consent",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/google-fined-for-training-gemini-on-news-content-without-consent"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "high",
+        "impact": "low"
+      }
     },
     {
       "id": "public-service-benefit-deterioration",
@@ -421,7 +438,11 @@
           "'Flawed' UK welfare algorithm 'pushes people into poverty'",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/flawed-uk-welfare-algorithm-pushes-people-into-poverty"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "high",
+        "impact": "high"
+      }
     },
     {
       "id": "physical-digital-inaccessibility",
@@ -512,7 +533,11 @@
           "CNAF fraud detection algorithm accused of exacerbating inequality",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/cnaf-fraud-detection-algorithm-accused-of-exacerbating-inequality"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "high",
+        "impact": "medium"
+      }
     },
     {
       "id": "discrimination",
@@ -590,7 +615,11 @@
           "State Farm automated fraud detection discriminates against Black homeowners",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/state-farm-automated-fraud-detection-discriminates-against-black-homeowners"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "high"
+      }
     },
     {
       "id": "erosion-civil-political-freedoms",
@@ -667,7 +696,11 @@
           "Shanghai “AI prosecutor” stirs civil liberties concerns",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/shanghai-ai-prosecutor"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "high"
+      }
     },
     {
       "id": "privacy-loss",
@@ -733,7 +766,11 @@
           "Italy's privacy watchdog rules SARI Real-time facial recognition unlawful",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/italys-privacy-watchdog-rules-sari-real-time-facial-recognition-unlawful"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "medium"
+      }
     },
     {
       "id": "cultural-dispossession-homogenization",
@@ -800,7 +837,11 @@
           "FaceApp ethnicity filters prompts accusations of racism, stereotyping",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/faceapp-ethnicity-filters-prompts-accusations-of-racism-stereotyping"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "medium",
+        "impact": "medium"
+      }
     },
     {
       "id": "job-loss",
@@ -855,7 +896,11 @@
           "NEDA replaces eating disorder helpline staff with chatbot",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/neda-replaces-eating-disorder-helpline-staff-with-chatbot"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "medium"
+      }
     },
     {
       "id": "critical-infrastructure-damage",
@@ -916,7 +961,11 @@
           "Nation state hackers use ChatGPT to improve cyberattacks",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/nation-state-hackers-use-chatgpt-to-improve-cyberattacks"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "high"
+      }
     },
     {
       "id": "institutional-trust-loss",
@@ -987,7 +1036,11 @@
           "Malaysia AI court sentencing system accused of being inaccurate, unfair",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/malaysia-ai-court-sentencing"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "high",
+        "impact": "low"
+      }
     },
     {
       "id": "value-lock-in",
@@ -1060,7 +1113,11 @@
           "Facebook helped incite violence against Muslims in Sri Lanka",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/facebook-helped-incite-violence-against-muslims-in-sri-lanka"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "medium",
+        "impact": "high"
+      }
     },
     {
       "id": "environmental-damage-resource-depletion",
@@ -1122,7 +1179,11 @@
           "xAI accused of worsening Memphis smog",
           "https://www.aiaaic.org/aiaaic-repository/ai-algorithmic-and-automation-incidents/xai-accused-of-worsening-memphis-smog"
         ]
-      ]
+      ],
+      "authorRating": {
+        "likelihood": "certain",
+        "impact": "high"
+      }
     }
   ],
   "implicitRelationships": {
