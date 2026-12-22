@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "An Urban AI Harms Taxonomy",
-    "version": "1.1",
+    "version": "1.2",
     "author": "Spencer Ames",
     "affiliation": "Columbia University",
     "email": "ames.spencer@columbia.edu",
@@ -12,7 +12,7 @@
     "categoryCount": 8,
     "harmCount": 15,
     "derivedFields": "causalRole, timing and related are derived, not in the source document. Edit them by hand here or in the HTML file. causalRole follows the conclusion's own up-stream / down-stream distinction. timing buckets the imminence prose. related is the bidirectional expansion of implicitRelationships.edges.",
-    "authorRatingNote": "authorRating puts the author's likelihood and impact on the same scales readers use (low/medium/high/certain; low/medium/high). The prose readings in futureContext stay as written. Three likelihoods were mapped from nuanced readings (Bodily injury Medium/High -> high; Value Lock-In Medium/High -> medium; Cultural Dispossession 'High in some domains, medium in others' -> medium). Impact restores the Nov 2026 draft. DRAFT until Spencer approves (Dec 2026)."
+    "authorRatingNote": "authorRating holds the author's scale and severity on the reader scales (scale: individual/community/city/region; severity, stored as impact: low/medium/high). Scale replaced likelihood in v1.2 (Dec 22, 2026); the author's prose likelihood readings stay in futureContext. Severity restores the Nov 2026 impact draft except Monopolization and Institutional Trust Loss, raised from low to medium. Scale values drafted Dec 22, 2026. DRAFT until Spencer approves."
   },
   "categories": [
     {
@@ -137,7 +137,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "individual",
         "impact": "medium"
       }
     },
@@ -213,7 +213,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "high",
+        "scale": "individual",
         "impact": "high"
       }
     },
@@ -277,7 +277,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "high",
+        "scale": "individual",
         "impact": "medium"
       }
     },
@@ -349,8 +349,8 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "high",
-        "impact": "low"
+        "scale": "region",
+        "impact": "medium"
       }
     },
     {
@@ -440,7 +440,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "high",
+        "scale": "city",
         "impact": "high"
       }
     },
@@ -535,7 +535,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "high",
+        "scale": "city",
         "impact": "medium"
       }
     },
@@ -617,7 +617,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "community",
         "impact": "high"
       }
     },
@@ -698,7 +698,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "city",
         "impact": "high"
       }
     },
@@ -768,7 +768,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "city",
         "impact": "medium"
       }
     },
@@ -839,7 +839,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "medium",
+        "scale": "community",
         "impact": "medium"
       }
     },
@@ -898,7 +898,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "region",
         "impact": "medium"
       }
     },
@@ -963,7 +963,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "city",
         "impact": "high"
       }
     },
@@ -1038,8 +1038,8 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "high",
-        "impact": "low"
+        "scale": "city",
+        "impact": "medium"
       }
     },
     {
@@ -1115,7 +1115,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "medium",
+        "scale": "region",
         "impact": "high"
       }
     },
@@ -1181,7 +1181,7 @@
         ]
       ],
       "authorRating": {
-        "likelihood": "certain",
+        "scale": "region",
         "impact": "high"
       }
     }

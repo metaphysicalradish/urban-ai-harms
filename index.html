@@ -145,7 +145,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 .rhead{align-items:end;position:sticky;top:0;z-index:20;background:var(--paper);padding:var(--s2) 0 var(--s1);border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.625rem;font-weight:500;letter-spacing:.1em;color:var(--soft)}
 .rhead .hh{display:none}
 .hs,.rsel{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
-.hs b{display:block;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.12em}
+.dimq{display:block;font:inherit;font-weight:500;color:var(--ink);text-transform:uppercase;letter-spacing:.12em;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--rule);text-underline-offset:3px}
+.dimq:hover,.dimq[aria-expanded="true"]{text-decoration-color:var(--ink)}
+.dimq:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.rdef{grid-column:1/-1;margin:var(--s1) 0 0;max-width:40rem;font-family:var(--body);font-size:.875rem;line-height:1.45;letter-spacing:0;color:var(--ink)}
 .hs i{display:flex;justify-content:space-between;font-style:normal;letter-spacing:.02em;margin-top:2px}
 .rrow{padding:var(--s2) 0 var(--s1);border-bottom:1px solid var(--hair)}
 .rname{font-size:1.03rem;line-height:1.3;padding-left:var(--s2);border-left:3px solid var(--accent);margin-top:.2rem}
@@ -171,6 +174,10 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,5.5vw,3.75rem
 }
 .rbar{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s3)}
 .rform{display:grid;gap:var(--s3);max-width:38rem;margin-top:var(--s5)}
+.pkind{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);align-items:center;border:0;margin:0;padding:0;font-size:.95rem}
+.pkind legend{float:left;margin-right:var(--s2);padding:0}
+.pkind label{display:inline-flex;gap:var(--s1);align-items:center;cursor:pointer}
+.pkind input{accent-color:var(--ink)}
 .fld{display:grid;gap:var(--s1);font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;color:var(--soft)}
 .fld input,.fld textarea{font-family:var(--body);font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--hair);border-radius:2px;padding:.55rem .65rem;width:100%;resize:vertical}
 .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
@@ -274,8 +281,8 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
 <section class="concl wrap">
   <h2>Conclusion</h2>
   <div class="txt">
-    <p>This taxonomy already does three useful things. First, it gives planners, technologists, and advocates a common vocabulary for talking about urban AI harms. Second, by compressing each harm into a single entry it makes for more efficient risk triage. Third, the provisional likelihood and timeframe readings steer attention toward the harms that demand immediate governance effort (e.g. Monopolization) while flagging those that will bite later (e.g. Value Lock-In).</p>
-    <p>The framework is not without limits. The likelihood and timeframe readings rely on the author’s own judgement and will shift as deployment, regulatory, and social attitude landscapes change. Several categories overlap, such as Autonomy / Agency Loss and Erosion of Civil / Political Freedoms. Harm categories also mix up-stream mechanisms (e.g. Discrimination) with down-stream outcomes (e.g. Public Service &amp; Benefit Deterioration), so users must be aware of each causal chain. Real-world harms rarely respect neat boundaries, but future versions of this taxonomy will attempt to minimize such confusions. The figure below maps those chains across the full set.</p>
+    <p>This taxonomy already does three useful things. First, it gives planners, technologists, and advocates a common vocabulary for talking about urban AI harms. Second, by compressing each harm into a single entry it makes for more efficient risk triage. Third, the provisional scale, timeframe and severity readings steer attention toward the harms that demand immediate governance effort (e.g. Monopolization) while flagging those that will bite later (e.g. Value Lock-In).</p>
+    <p>The framework is not without limits. The scale, timeframe and severity readings rely on the author’s own judgement and will shift as deployment, regulatory, and social attitude landscapes change. Several categories overlap, such as Autonomy / Agency Loss and Erosion of Civil / Political Freedoms. Harm categories also mix up-stream mechanisms (e.g. Discrimination) with down-stream outcomes (e.g. Public Service &amp; Benefit Deterioration), so users must be aware of each causal chain. Real-world harms rarely respect neat boundaries, but future versions of this taxonomy will attempt to minimize such confusions. The figure below maps those chains across the full set.</p>
 
   </div>
 
@@ -298,8 +305,10 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
 
 <section class="rate wrap" id="rate">
   <h2>Rate the harms</h2>
-  <div class="rhead" aria-hidden="true"><span class="hh">Harm</span><span class="hs"><span><b>Likelihood</b><i><span>low</span><span>certain</span></i></span><span><b>Timeframe</b><i><span>later</span><span>now</span></i></span><span><b>Impact</b><i><span>low</span><span>high</span></i></span></span></div>
+  <div class="rgrid">
+  <div class="rhead"><span class="hh" aria-hidden="true">Harm</span><span class="hs"><span><button type="button" class="dimq" data-d="l" aria-expanded="false" aria-controls="rdef">Scale</button><i aria-hidden="true"><span>person</span><span>region</span></i></span><span><button type="button" class="dimq" data-d="t" aria-expanded="false" aria-controls="rdef">Timeframe</button><i aria-hidden="true"><span>later</span><span>now</span></i></span><span><button type="button" class="dimq" data-d="i" aria-expanded="false" aria-controls="rdef">Severity</button><i aria-hidden="true"><span>low</span><span>high</span></i></span></span><p class="rdef" id="rdef" role="status" hidden></p></div>
   <div id="rrows"></div>
+  </div>
   <div class="rbar">
     <span class="tally" id="rcount"></span>
     <button class="x" id="rmine" aria-pressed="true"><span class="ring" aria-hidden="true"></span>Hide author's ratings</button>
@@ -318,9 +327,10 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
     <button class="x" id="sh-cp">Copy link</button>
   </div>
   <details class="prop" id="prop">
-    <summary>Propose a harm</summary>
+    <summary>Propose a harm or a dimension</summary>
     <div class="rform">
-      <label class="fld"><span>Harm</span><input id="pharm" type="text" maxlength="200"></label>
+      <fieldset class="pkind"><legend class="fld">Proposing a</legend><label><input type="radio" name="pkind" value="harm" checked> Harm</label><label><input type="radio" name="pkind" value="dimension"> Dimension</label></fieldset>
+      <label class="fld"><span id="plab">Harm</span><input id="pharm" type="text" maxlength="200"></label>
       <label class="fld"><span>Why it belongs, with an example if you have one</span><textarea id="pwhy" rows="4" maxlength="3000"></textarea></label>
       <label class="fld"><span>Name or affiliation (optional)</span><input id="pname" type="text" maxlength="200" autocomplete="organization"></label>
       <button class="go" id="psubmit">Submit your proposal</button>
@@ -357,7 +367,7 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
 
 <section class="cite wrap">
   <details class="fold"><summary><h2>How to cite</h2></summary>
-  <div class="citeblock">Ames, S. (2026). <i>An Urban AI Harms Taxonomy</i>, version 1.1. Columbia University. ORCID 0009-0000-2259-9569.</div>
+  <div class="citeblock">Ames, S. (2026). <i>An Urban AI Harms Taxonomy</i>, version 1.2. Columbia University. ORCID 0009-0000-2259-9569.</div>
   </details>
   <p class="contact">Spencer Ames &middot; Columbia University<br>
     <a href="mailto:ames.spencer@columbia.edu">ames.spencer@columbia.edu</a><br>
@@ -370,13 +380,13 @@ footer{border-top:1px solid var(--hair);padding-top:var(--s4);padding-bottom:var
   </details>
 </section>
 
-<footer class="wrap"><span>Spencer Ames</span><span>Version 1.1</span></footer>
+<footer class="wrap"><span>Spencer Ames</span><span>Version 1.2</span></footer>
 
 <script>
 const DATA = {
  "meta": {
   "title": "An Urban AI Harms Taxonomy",
-  "version": "1.1",
+  "version": "1.2",
   "harmCount": 15
  },
  "categories": [
@@ -502,7 +512,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "individual",
     "impact": "medium"
    }
   },
@@ -578,7 +588,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "high",
+    "scale": "individual",
     "impact": "high"
    }
   },
@@ -642,7 +652,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "high",
+    "scale": "individual",
     "impact": "medium"
    }
   },
@@ -714,8 +724,8 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "high",
-    "impact": "low"
+    "scale": "region",
+    "impact": "medium"
    }
   },
   {
@@ -805,7 +815,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "high",
+    "scale": "city",
     "impact": "high"
    }
   },
@@ -900,7 +910,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "high",
+    "scale": "city",
     "impact": "medium"
    }
   },
@@ -982,7 +992,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "community",
     "impact": "high"
    }
   },
@@ -1063,7 +1073,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "city",
     "impact": "high"
    }
   },
@@ -1133,7 +1143,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "city",
     "impact": "medium"
    }
   },
@@ -1204,7 +1214,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "medium",
+    "scale": "community",
     "impact": "medium"
    }
   },
@@ -1263,7 +1273,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "region",
     "impact": "medium"
    }
   },
@@ -1328,7 +1338,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "city",
     "impact": "high"
    }
   },
@@ -1403,8 +1413,8 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "high",
-    "impact": "low"
+    "scale": "city",
+    "impact": "medium"
    }
   },
   {
@@ -1480,7 +1490,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "medium",
+    "scale": "region",
     "impact": "high"
    }
   },
@@ -1546,7 +1556,7 @@ const DATA = {
     ]
    ],
    "authorRating": {
-    "likelihood": "certain",
+    "scale": "region",
     "impact": "high"
    }
   }
@@ -1877,6 +1887,7 @@ document.getElementById('cols').onclick=e=>{
 function jumps(list,cls){
   return list.map(([id])=>`<button data-id="${id}" style="--jc:var(--c-${BY[id].category})">${esc(BY[id].label)}</button>`).join('');
 }
+const SCALEW={individual:'Individual',community:'Community',city:'City',region:'Region or wider'};
 function show(id,scroll,quiet){
   const h=BY[id], c=C[h.category], fc=h.futureContext, p=document.getElementById('panel');
   st.open=id;
@@ -1888,7 +1899,7 @@ function show(id,scroll,quiet){
       <p class="p-cat">${esc(c.label)}</p><h2 class="p-name">${esc(h.label)}</h2>
     </div><button class="x" id="close">Close</button></div>
     <div class="tags">
-      <span class="tag">${esc(fc.likelihood)}</span>
+      ${h.authorRating&&h.authorRating.scale?`<span class="tag">${esc(SCALEW[h.authorRating.scale])}</span>`:''}
       <span class="tag ${TCLASS[h.timing]}">${TIMING[h.timing]}</span>
       <span class="tag">${ROLE[h.causalRole]}</span>
     </div>
@@ -1900,10 +1911,10 @@ function show(id,scroll,quiet){
       </div>
       <div>
         ${rel.length?`<div class="sec"><h3 class="sec-h">Connected harms</h3><dl class="pairs">${rel.map(([k,v])=>`<dt>${k}</dt><dd class="jump">${jumps(v)}</dd>`).join('')}</dl></div>`:''}
-        <div class="sec"><h3 class="sec-h">Likelihood, timeframe and impact</h3><dl class="pairs">
-          <dt>Likelihood</dt><dd>${esc(fc.likelihood)}</dd>
+        <div class="sec"><h3 class="sec-h">Scale, timeframe and severity</h3><dl class="pairs">
+          ${h.authorRating&&h.authorRating.scale?`<dt>Scale</dt><dd>${esc(SCALEW[h.authorRating.scale])}</dd>`:''}
           <dt>Timeframe</dt><dd>${esc(fc.timeframe)}</dd>
-          ${h.authorRating&&h.authorRating.impact?`<dt>Impact</dt><dd>${esc(h.authorRating.impact[0].toUpperCase()+h.authorRating.impact.slice(1))}</dd>`:''}
+          ${h.authorRating&&h.authorRating.impact?`<dt>Severity</dt><dd>${esc(h.authorRating.impact[0].toUpperCase()+h.authorRating.impact.slice(1))}</dd>`:''}
           ${fc.magnitude?`<dt>Magnitude</dt><dd>${esc(fc.magnitude)}</dd>`:''}
           ${fc.notes?`<dt>Note</dt><dd>${esc(fc.notes)}</dd>`:''}</dl></div>
         <div class="sec"><h3 class="sec-h">Category definition</h3><p style="color:var(--soft)">${esc(c.definition)}</p></div>
@@ -1993,21 +2004,29 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
     name:'entry.1865641073', meta:'entry.1523180019'};
   /* Stored values (kept stable so shared links keep working):
      l 1 low 2 medium 3 high 4 certain · t 1 already present 2 within 10 years 3 beyond 10 years · i 1 low 2 medium 3 high */
-  const WORD={l:['—','Low','Medium','High','Certain'],t:['—',TIMING.present,TIMING['within-10'],TIMING['beyond-10']],i:['—','Low','Medium','High']};
+  /* Slot l holds Scale (it held Likelihood in v1.1; codes starting 1 are v1.1 and their l is dropped) */
+  const WORD={l:['—','Individual','Community','City','Region or wider'],t:['—',TIMING.present,TIMING['within-10'],TIMING['beyond-10']],i:['—','Low','Medium','High']};
   /* Left-to-right order on screen runs from milder to more severe */
   const SHOW={l:[1,2,3,4],t:[3,2,1],i:[1,2,3]};
   const HEAT={l:['','g','y','o','r'],t:['','r','o','y'],i:['','g','y','r']};
   const EMO={l:['⬜','🟩','🟨','🟧','🟥'],t:['⬜','🟥','🟧','🟨'],i:['⬜','🟩','🟨','🟥']};
-  const NAMES={l:'Likelihood',t:'Timeframe',i:'Impact'};
+  const NAMES={l:'Scale',t:'Timeframe',i:'Severity'};
+  const DEFS={l:'How far this harm reaches when it happens: one person, a neighborhood or community, a whole city, or a region or wider.',
+    t:'When this harm shows up in cities: already present, within 10 years, or beyond 10 years.',
+    i:'How serious this harm is for those it reaches, including how hard it is to undo. Rate how bad it is, not how widespread or how soon.'};
+  document.querySelectorAll('.dimq').forEach(q=>{q.title=DEFS[q.dataset.d];
+    q.onclick=()=>{const d=$('rdef'), open=q.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.dimq').forEach(o=>o.setAttribute('aria-expanded','false'));
+      if(open){d.hidden=true; d.textContent='';} else {q.setAttribute('aria-expanded','true'); d.textContent=NAMES[q.dataset.d]+': '+DEFS[q.dataset.d]; d.hidden=false;}};});
   const ORDER=DATA.categories.flatMap(c=>R.filter(h=>h.category===c.id));
   const KEY='uah-ratings-v1';
-  const AL={low:1,medium:2,high:3,certain:4}, AT={present:1,'within-10':2,'beyond-10':3}, AI={low:1,medium:2,high:3};
-  const author=h=>({l:AL[(h.authorRating||{}).likelihood]||0, t:AT[h.timing]||0, i:AI[(h.authorRating||{}).impact]||0});
+  const AL={individual:1,community:2,city:3,region:4}, AT={present:1,'within-10':2,'beyond-10':3}, AI={low:1,medium:2,high:3};
+  const author=h=>({l:AL[(h.authorRating||{}).scale]||0, t:AT[h.timing]||0, i:AI[(h.authorRating||{}).impact]||0});
   const blank=()=>Object.fromEntries(ORDER.map(h=>[h.id,{l:0,t:0,i:0}]));
-  const enc=r=>'1'+ORDER.map(h=>''+r[h.id].l+r[h.id].t+r[h.id].i).join('');
-  const dec=s=>{ if(!s||s[0]!=='1'||s.length!==1+ORDER.length*3||/[^0-9]/.test(s)) return null;
+  const enc=r=>'2'+ORDER.map(h=>''+r[h.id].l+r[h.id].t+r[h.id].i).join('');
+  const dec=s=>{ if(!s||(s[0]!=='1'&&s[0]!=='2')||s.length!==1+ORDER.length*3||/[^0-9]/.test(s)) return null;
     const r=blank(); ORDER.forEach((h,k)=>{const [l,t,i]=s.substr(1+k*3,3).split('').map(Number);
-      r[h.id]={l:l<WORD.l.length?l:0,t:t<WORD.t.length?t:0,i:i<WORD.i.length?i:0};}); return r; };
+      r[h.id]={l:s[0]==='2'&&l<WORD.l.length?l:0,t:t<WORD.t.length?t:0,i:i<WORD.i.length?i:0};}); return r; };
   let shared=null; try{shared=dec(new URLSearchParams(location.search).get('r'));}catch(e){}
   if(shared&&!Object.values(shared).some(m=>m.l||m.t||m.i)) shared=null;
   let mine=blank(); try{const s=dec(localStorage.getItem(KEY)); if(s) mine=s;}catch(e){}
@@ -2031,8 +2050,8 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
     const n=ORDER.filter(h=>{const m=mine[h.id];return m.l&&m.t&&m.i;}).length;
     const now=ORDER.filter(h=>mine[h.id].t===1).length, hi=ORDER.filter(h=>mine[h.id].i===3).length;
     return [`How I rate ${ORDER.length} urban AI harms (${n}/${ORDER.length})`,'',
-      `${row('l')} likelihood`,`${row('t')} timeframe`,`${row('i')} impact`,'',
-      `${now} already happening · ${hi} high impact`,'',
+      `${row('l')} scale`,`${row('t')} timeframe`,`${row('i')} severity`,'',
+      `${now} already happening · ${hi} high severity`,'',
       `Rate them yourself: ${link()}`].join('\n');
   }
   function paint(){
@@ -2090,11 +2109,13 @@ document.querySelectorAll('.intro, .txt').forEach(linkCites);
     try{await post(f); b.dataset.sent='1'; b.textContent='Submitted'; st.textContent='Thank you. Your ratings were submitted.';}
     catch(e){b.disabled=false; st.textContent='That did not go through. Check your connection and try again.';}
   };
+  const pkind=()=>{const r=document.querySelector('input[name="pkind"]:checked'); return r?r.value:'harm';};
+  document.querySelectorAll('input[name="pkind"]').forEach(r=>r.onchange=()=>{$('plab').textContent=pkind()==='dimension'?'Dimension':'Harm'; $('pstat').textContent='';});
   $('psubmit').onclick=async()=>{
-    const st=$('pstat'), harm=$('pharm').value.trim(), why=$('pwhy').value.trim(), name=$('pname').value.trim();
-    if(!harm){st.textContent='Add a name for the harm first.'; $('pharm').focus(); return;}
+    const st=$('pstat'), kind=pkind(), harm=$('pharm').value.trim(), why=$('pwhy').value.trim(), name=$('pname').value.trim();
+    if(!harm){st.textContent=`Add a name for the ${kind} first.`; $('pharm').focus(); return;}
     const b=$('psubmit'); b.disabled=true;
-    try{await post({harm,why,name,meta:meta('proposal')}); st.textContent='Thank you. Your proposal was submitted.';
+    try{await post({harm:kind==='dimension'?'[Dimension] '+harm:harm,why,name,meta:meta('proposal: '+kind)}); st.textContent='Thank you. Your proposal was submitted.';
       $('pharm').value=''; $('pwhy').value='';}
     catch(e){st.textContent='That did not go through. Check your connection and try again.';}
     b.disabled=false;
